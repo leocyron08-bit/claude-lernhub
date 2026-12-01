@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Lernhub</title>
+<meta name="description" content="Lerne Claude Code und Agent Skills: Lektionen zu drei Anthropic-Academy-Kursen und ein Quiz.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d97757'/><path d='M16 7v18M7 16h18M10 10l12 12M22 10L10 22' stroke='white' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<style>
+:root{
+  --bg:#faf9f5;--card:#fff;--text:#1f1e1d;--text2:#3d3c38;--muted:#6b6a65;--line:#e8e6dc;--soft:#f3f1ea;--chip:#efede4;
+  --accent:#d97757;--accent-text:#b85a3b;--ok:#2f7d4f;--ok-bg:#eef7f1;--bad:#b3402f;--bad-bg:#fbefec;
+  --tipp-bg:#eef4fb;--tipp:#6a9bcc;--warn-bg:#fdf3e7;--warn:#e0a03a;--code-bg:#f0eee6;--kbd-line:#dcd9cd;
+  --pre:#1f1e1d;--pre-text:#f0eee6;--header:rgba(250,249,245,.9);--shadow:0 1px 3px rgba(0,0,0,.08);--invert:#1f1e1d;--invert-text:#fff;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#191917;--card:#232321;--text:#ecebe4;--text2:#cfcdc4;--muted:#a19f96;--line:#373632;--soft:#2b2a27;--chip:#2b2a27;
+  --accent-text:#ee9a7c;--ok:#74c48f;--ok-bg:#1f3527;--bad:#f08a78;--bad-bg:#3d2420;
+  --tipp-bg:#1e2a36;--warn-bg:#36291a;--code-bg:#33322e;--kbd-line:#4a4944;
+  --pre:#0f0f0e;--header:rgba(25,25,23,.88);--shadow:0 1px 3px rgba(0,0,0,.4);--invert:#ecebe4;--invert-text:#191917;
+}}
+:root[data-theme="dark"]{
+  --bg:#191917;--card:#232321;--text:#ecebe4;--text2:#cfcdc4;--muted:#a19f96;--line:#373632;--soft:#2b2a27;--chip:#2b2a27;
+  --accent-text:#ee9a7c;--ok:#74c48f;--ok-bg:#1f3527;--bad:#f08a78;--bad-bg:#3d2420;
+  --tipp-bg:#1e2a36;--warn-bg:#36291a;--code-bg:#33322e;--kbd-line:#4a4944;
+  --pre:#0f0f0e;--header:rgba(25,25,23,.88);--shadow:0 1px 3px rgba(0,0,0,.4);--invert:#ecebe4;--invert-text:#191917;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+header{position:sticky;top:0;background:var(--header);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 20px}
+.logo{font-weight:700;display:flex;align-items:center;gap:9px;text-decoration:none;font-size:16px}
+.logo span{width:24px;height:24px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:15px;line-height:1}
+.sp{flex:1}
+.switch{display:flex;background:var(--chip);border-radius:12px;padding:4px}
+.switch a{padding:8px 18px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;white-space:nowrap}
+.switch a.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:17px;display:grid;place-items:center}
+main{max-width:1180px;margin:auto;padding:0 20px 90px;min-height:70vh}
+.view{display:none}.view.on{display:block;animation:ein .25s ease}
+@keyframes ein{from{transform:translateY(6px)}to{transform:none}}
+.hero{padding:52px 0 28px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--accent-text);text-transform:uppercase;letter-spacing:.08em}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:8px 0 14px;letter-spacing:-.025em}
+.hero p{font-size:18px;color:var(--muted);max-width:660px;margin:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:end}
+.gesamt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.gesamt .zahl{font-size:34px;font-weight:700;line-height:1}
+.gesamt .zahl small{font-size:15px;color:var(--muted);font-weight:500}
+.gesamt .t{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:12px 0 16px;display:flex}
+.gesamt .t div{height:100%;transition:width .4s}
+.gesamt .btn{width:100%;text-align:center}
+.gesamt .reset{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;margin-top:10px;padding:0;text-decoration:underline}
+.suche{margin-top:24px;max-width:580px;position:relative}
+.suche input{width:100%;padding:14px 16px 14px 46px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--card);color:var(--text)}
+.suche input::placeholder{color:var(--muted)}
+.suche input:focus{outline:2px solid var(--accent);border-color:transparent}
+.suche svg{position:absolute;left:16px;top:16px;color:var(--muted)}
+#treffer{margin-top:10px;max-width:580px}
+.treffer{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px;text-decoration:none}
+.treffer:hover{border-color:var(--text)}
+.treffer small{color:var(--muted)}
+.treffer mark{background:#f6d7c9;color:inherit;border-radius:3px;padding:0 2px}
+[data-theme="dark"] .treffer mark{background:#5a3a2c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .treffer mark{background:#5a3a2c}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.card .bar{height:4px;width:40px;border-radius:2px;margin-bottom:16px}
+.card h3{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+.meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.card p{margin:0 0 16px;color:var(--text2);flex:1}
+.fort{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:16px}
+.fort .t{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.fort .t div{height:100%;transition:width .3s}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--invert);background:var(--invert);color:var(--invert-text);padding:10px 16px;border-radius:10px;font-size:14.5px;cursor:pointer;text-decoration:none;font-family:inherit;font-weight:600;line-height:1.3}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--text)}
+.btn.akzent{background:var(--accent);border-color:var(--accent);color:#fff}
+h2{font-size:28px;margin:64px 0 6px;letter-spacing:-.015em}
+.sub{color:var(--muted);margin:0 0 22px}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+kbd{border:1px solid var(--kbd-line);border-bottom-width:2px;background:var(--card)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.cheat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cheat code{font-size:14px;color:var(--accent-text);background:none;padding:0}
+.cheat p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.glossar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px;columns:2;column-gap:40px}
+.glossar details{border-top:1px solid var(--line);break-inside:avoid}
+.glossar summary{cursor:pointer;padding:13px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.glossar summary::-webkit-details-marker{display:none}
+.glossar summary:after{content:"+";color:var(--muted);font-weight:400}
+.glossar details[open] summary:after{content:"–"}
+.glossar p{margin:0 0 14px;color:var(--muted)}
+.cta{margin-top:56px;background:var(--invert);color:var(--invert-text);border-radius:18px;padding:32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h3{margin:0;font-size:22px;flex:1;min-width:220px}
+/* Lektion */
+.krumen{padding:24px 0 18px;font-size:14px;color:var(--muted)}
+.krumen a{color:var(--muted)}
+.lesen{display:grid;grid-template-columns:290px minmax(0,1fr);gap:36px;align-items:start}
+.liste{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-height:calc(100vh - 104px);overflow:auto}
+.liste summary{list-style:none;cursor:default}
+.liste summary::-webkit-details-marker{display:none}
+.liste h4{margin:0 0 4px;font-size:16px}
+.liste .fort{margin:8px 0 10px}
+.liste a{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px;text-decoration:none;font-size:14.5px;line-height:1.35}
+.liste a:hover{background:var(--soft)}
+.liste a.on{background:var(--soft);font-weight:600}
+.liste a i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;font-style:normal;color:var(--muted)}
+.liste a.ok i{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.andere{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.andere a{font-size:13.5px;padding:6px 10px}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4.5vw,48px)}
+article .kopf{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+article h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:8px 0 10px;letter-spacing:-.02em}
+article .intro{font-size:19px;color:var(--text2);margin:0 0 8px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+article h4{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
+article p,article li{font-size:16.5px}
+article ul,article ol{padding-left:22px}
+article li{margin:6px 0}
+.lesebreite{max-width:760px}
+pre{position:relative;background:var(--pre);color:var(--pre-text);border-radius:12px;padding:16px 18px;overflow:auto;font-size:13.5px;line-height:1.55;margin:14px 0}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.kopier{position:absolute;top:8px;right:8px;background:#3a3936;color:#e8e6dc;border:0;border-radius:7px;padding:4px 9px;font-size:12px;cursor:pointer;font-family:inherit;opacity:.85}
+.kopier:hover{opacity:1;background:#4a4945}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.tbl td,.tbl th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tbl td:first-child{white-space:nowrap}
+.tbl td:first-child code,.tbl td:first-child kbd{white-space:nowrap}
+.tbl.gross td:first-child{white-space:normal}
+.vergleich{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.vergleich>div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.vergleich ul{margin:8px 0 0;padding-left:18px}.vergleich p{margin:6px 0 0}
+.vergleich .schlecht{background:var(--bad-bg)}.vergleich .gut{background:var(--ok-bg)}
+.loop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0;font-weight:600}
+.loop span{background:var(--soft);border:1px solid var(--line);padding:10px 14px;border-radius:10px}
+.loop i{font-style:normal;color:var(--accent);font-size:20px}
+.tipp,.warn{border-radius:12px;padding:14px 18px;margin:18px 0;font-size:15.5px}
+.tipp{background:var(--tipp-bg);border-left:4px solid var(--tipp)}
+.warn{background:var(--warn-bg);border-left:4px solid var(--warn)}
+.merke{margin-top:36px;background:var(--soft);border-radius:14px;padding:20px 24px}
+.merke h5,.probier h5{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.07em}
+.merke ul{margin:0;padding-left:20px}
+.probier{margin-top:14px;border:2px dashed var(--accent);border-radius:14px;padding:18px 22px}
+.probier h5{color:var(--accent-text)}
+.probier p{margin:0}
+.unten{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.fertig-box{width:100%;background:var(--soft);border-radius:14px;padding:24px;text-align:center}
+.hinweis-tasten{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:right}
+/* Quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);max-width:740px;margin:0 auto}
+.wahl{display:grid;gap:10px;margin:18px 0 6px}
+.wahl button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font:inherit;color:var(--text)}
+.wahl button:hover{border-color:var(--text)}
+.wahl small{color:var(--muted)}
+.wahl .rechts{text-align:right;flex:none}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:20px}
+.prog div{height:100%;background:var(--accent);transition:width .3s}
+.qtag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;gap:10px}
+.quiz h3{font-size:21px;margin:6px 0 18px;line-height:1.35}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:15.5px;font-family:inherit;color:var(--text)}
+.opt b{flex:none;width:24px;height:24px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--text)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.expl{padding:14px 16px;border-radius:12px;background:var(--soft);margin:6px 0 18px;font-size:15.5px}
+.expl a{color:var(--accent-text);font-weight:600}
+.score{font-size:60px;font-weight:700;margin:0;line-height:1.1;letter-spacing:-.02em}
+.zeile{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.zeile a{text-decoration:none}.zeile a:hover{text-decoration:underline}
+.knopfreihe{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer div{max-width:1180px;margin:auto;padding:26px 20px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--muted)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .lesen{grid-template-columns:minmax(0,1fr);gap:18px}
+  .liste{position:static;max-height:none}
+  .liste summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .liste summary:after{content:"Lektionen ▾";font-size:13px;color:var(--muted);flex:none}
+  .liste[open] summary:after{content:"schließen ▴"}
+  .glossar{columns:1}
+  .hinweis-tasten{display:none}
+}
+@media(max-width:600px){
+  .logo b{display:none}.switch a{padding:8px 11px;font-size:14px}.nav{gap:8px;padding:10px 16px}main{padding-left:16px;padding-right:16px}
+  article{border-radius:14px}pre{padding-top:40px}.cheat code{word-break:break-word}
+  .vergleich{grid-template-columns:1fr}
+  .tbl td:first-child{white-space:normal}
+  .unten .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#lernen"><span>✳</span><b>Claude Lernhub</b></a><div class="sp"></div>
+  <nav class="switch" aria-label="Bereich"><a href="#lernen" id="l-lernen">📘 Lernen</a><a href="#quiz" id="l-quiz">🧠 Quiz</a></nav>
+  <button class="icon-btn" id="thema" title="Hell/Dunkel umschalten" aria-label="Hell/Dunkel umschalten">◐</button>
+</div></header>
+
+<main>
+  <noscript><p style="padding:40px 0">Bitte aktiviere JavaScript, um den Lernhub zu nutzen.</p></noscript>
+
+  <!-- ===== LERNBEREICH: Übersicht ===== -->
+  <section class="view" id="v-uebersicht">
+    <div class="hero hero-grid">
+      <div>
+        <div class="eyebrow">Lernbereich</div>
+        <h1>Lerne Claude Code, direkt hier.</h1>
+        <p>Die Themen der drei Anthropic-Academy-Kurse als Lektionen mit Erklärungen, Beispielen und Übungen. Dein Fortschritt wird automatisch gespeichert.</p>
+        <div class="suche">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="such" type="search" placeholder="Thema suchen, z. B. Hooks, CLAUDE.md, Plan Mode …" autocomplete="off" aria-label="Lektionen durchsuchen">
+        </div>
+        <div id="treffer" aria-live="polite"></div>
+      </div>
+      <div class="gesamt" id="gesamt"></div>
+    </div>
+    <div class="grid" id="cards"></div>
+    <h2>Spickzettel</h2><p class="sub">Die wichtigsten Befehle und Pfade auf einen Blick.</p>
+    <div class="cheat" id="cheat"></div>
+    <h2>Glossar</h2><p class="sub">Begriffe kurz erklärt. Zum Aufklappen anklicken.</p>
+    <div class="glossar" id="glossar"></div>
+    <div class="cta"><h3>Bereit? Teste dein Wissen im Quiz.</h3><a class="btn akzent" href="#quiz">Zum Quiz →</a></div>
+  </section>
+
+  <!-- ===== LERNBEREICH: Lektion ===== -->
+  <section class="view" id="v-lektion"></section>
+
+  <!-- ===== QUIZBEREICH ===== -->
+  <section class="view" id="v-quiz">
+    <div class="hero"><div class="eyebrow">Quizbereich</div><h1>Teste dein Wissen.</h1>
+      <p>Wähle alle Kurse oder nur einen einzelnen. Nach jeder Antwort bekommst du eine Erklärung und einen Link zur passenden Lektion.</p></div>
+    <div class="quiz" id="q"></div>
+  </section>
+</main>
+
+<footer><div>
+  <span>Claude Lernhub · Inoffizielle Lernhilfe, kein Angebot von Anthropic.</span>
+  <span>Originalkurse: <a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Anthropic Academy ↗</a> · Details: <a href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code Docs ↗</a></span>
+</div></footer>
+
+<script>
+// Gemeinsame Grunddaten: Kurse, Quiz, Spickzettel
+const KURSE = [
+  { id: "cc101", titel: "Claude Code 101", level: "Einsteiger", farbe: "#d97757",
+    kurz: "Der Einstieg: Was Claude Code ist, wie der Agent arbeitet und wie du ihn im Alltag nutzt.",
+    url: "https://anthropic.skilljar.com/claude-code-101" },
+  { id: "skills", titel: "Introduction to Agent Skills", level: "Einsteiger bis Mittel", farbe: "#6a9bcc",
+    kurz: "Wie du Skills baust, konfigurierst und teilst, damit Claude wiederkehrende Aufgaben auf deine Art erledigt.",
+    url: "https://anthropic.skilljar.com/introduction-to-agent-skills" },
+  { id: "action", titel: "Claude Code in Action", level: "Fortgeschritten", farbe: "#788c5d",
+    kurz: "Lange Sessions steuern, Arbeit automatisieren und dem Ergebnis vertrauen können, auch im Team.",
+    url: "https://anthropic.skilljar.com/claude-code-in-action" }
+];
+
+// richtig = Index in "antworten" (die Reihenfolge wird im Quiz zufällig gemischt)
+// lektion = Index der passenden Lektion zum Nachlesen
+const QUIZ = [
+  // ---- Claude Code 101 ----
+  { kurs: "cc101", lektion: 0, frage: "Was unterscheidet Claude Code von einem normalen Chat-Assistenten?",
+    antworten: ["Es arbeitet als Agent: liest Dateien, führt Befehle aus und ändert Code", "Es kann nur Code erklären, nicht schreiben", "Es läuft ausschließlich im Browser", "Es braucht keine Internetverbindung"],
+    richtig: 0, erklaerung: "Claude Code ist ein Agent. Es sammelt selbst Kontext, handelt im Projekt und prüft das Ergebnis." },
+  { kurs: "cc101", lektion: 1, frage: "Welche Reihenfolge beschreibt den agentischen Loop?",
+    antworten: ["Kontext sammeln → handeln → Ergebnis prüfen", "Handeln → planen → fragen", "Prüfen → löschen → neu schreiben", "Prompt → Antwort → Ende"],
+    richtig: 0, erklaerung: "Claude wiederholt Kontext sammeln, handeln und prüfen so lange, bis die Aufgabe gelöst ist." },
+  { kurs: "cc101", lektion: 1, frage: "Was hilft Claude am meisten, die eigene Arbeit selbst zu überprüfen?",
+    antworten: ["Ein klares Erfolgskriterium, z. B. Tests, die bestehen müssen", "Ein möglichst langer Prompt", "Höfliche Formulierungen", "Den Plan Mode auszuschalten"],
+    richtig: 0, erklaerung: "Kann Claude prüfen, ob etwas funktioniert (z. B. Tests ausführen), werden die Ergebnisse deutlich besser." },
+  { kurs: "cc101", lektion: 2, frage: "Du willst an der letzten Unterhaltung weiterarbeiten. Welcher Befehl?",
+    antworten: ["claude -c", "claude --last", "claude restore", "claude -p"],
+    richtig: 0, erklaerung: "claude -c setzt die letzte Unterhaltung fort. Mit claude -r wählst du eine ältere aus." },
+  { kurs: "cc101", lektion: 3, frage: "Wie holst du eine bestimmte Datei gezielt in deinen Prompt?",
+    antworten: ["Mit @, z. B. @src/app.ts", "Mit #src/app.ts", "Mit /open src/app.ts", "Gar nicht, Claude liest immer alle Dateien"],
+    richtig: 0, erklaerung: "Mit @ erwähnst du Dateien direkt im Prompt, so bekommt Claude genau den Kontext, den es braucht." },
+  { kurs: "cc101", lektion: 4, frage: "Wie wechselst du in den Plan Mode?",
+    antworten: ["Shift + Tab", "Strg + P", "Esc + Esc", "Alt + M"],
+    richtig: 0, erklaerung: "Mit Shift+Tab wechselst du durch die Modi. Im Plan Mode plant Claude, ohne Dateien zu ändern." },
+  { kurs: "cc101", lektion: 5, frage: "Der Kontext wird voll, du willst aber das Wichtigste behalten. Was nutzt du?",
+    antworten: ["/compact", "/clear", "/exit", "/reset"],
+    richtig: 0, erklaerung: "/compact fasst den Verlauf zusammen. /clear verwirft ihn komplett." },
+  { kurs: "cc101", lektion: 6, frage: "Warum lässt man Code am besten in einer frischen Session reviewen?",
+    antworten: ["Claude ist dort weniger voreingenommen durch die eigene Lösung", "Weil Reviews sonst Geld kosten", "Weil alte Sessions keine Dateien lesen können", "Das macht keinen Unterschied"],
+    richtig: 0, erklaerung: "Eine Session, die den Code selbst geschrieben hat, übersieht leichter die eigenen Fehler. Frische Augen sehen mehr." },
+  { kurs: "cc101", lektion: 7, frage: "Welche Datei enthält dauerhafte Anweisungen für ein Projekt?",
+    antworten: ["CLAUDE.md", "README.md", "package.json", ".env"],
+    richtig: 0, erklaerung: "Die CLAUDE.md wird zu Beginn jeder Session geladen und enthält Konventionen, Befehle und Regeln." },
+  { kurs: "cc101", lektion: 7, frage: "Mit welchem Befehl lässt du eine erste CLAUDE.md automatisch erstellen?",
+    antworten: ["/init", "/start", "/setup", "/new"],
+    richtig: 0, erklaerung: "/init analysiert das Projekt und schreibt eine passende CLAUDE.md." },
+  { kurs: "cc101", lektion: 8, frage: "Was ist der Hauptvorteil eines Subagents?",
+    antworten: ["Er arbeitet mit eigenem Kontextfenster und hält den Hauptkontext sauber", "Er ist grundsätzlich billiger", "Er hat mehr Rechte als die Haupt-Session", "Er läuft nur nachts"],
+    richtig: 0, erklaerung: "Subagents erledigen Teilaufgaben wie Recherche und geben nur das Ergebnis zurück." },
+  { kurs: "cc101", lektion: 9, frage: "Wofür ist MCP (Model Context Protocol) da?",
+    antworten: ["Um externe Tools und Datenquellen anzubinden", "Zum Komprimieren des Kontexts", "Zum Bezahlen von API-Kosten", "Um mehrere Modelle zu kombinieren"],
+    richtig: 0, erklaerung: "Über MCP-Server greift Claude auf Datenbanken, Browser, Issue-Tracker und andere Tools zu." },
+
+  // ---- Introduction to Agent Skills ----
+  { kurs: "skills", lektion: 0, frage: "Was bedeutet „Progressive Disclosure“ bei Skills?",
+    antworten: ["Zuerst kennt Claude nur Name und Beschreibung, den Rest lädt es erst bei Bedarf", "Skills werden nach und nach freigeschaltet", "Skills zeigen ihren Inhalt nur Admins", "Claude lädt beim Start alle Skills komplett"],
+    richtig: 0, erklaerung: "So bleibt der Kontext schlank: Details und Zusatzdateien werden erst gelesen, wenn sie gebraucht werden." },
+  { kurs: "skills", lektion: 1, frage: "Welches Feld im Frontmatter einer SKILL.md entscheidet, ob Claude den Skill automatisch nutzt?",
+    antworten: ["description", "version", "author", "tags"],
+    richtig: 0, erklaerung: "Anhand der description erkennt Claude, wann der Skill passt. Der name ist optional, Standard ist der Ordnername." },
+  { kurs: "skills", lektion: 1, frage: "Wo liegen persönliche Skills, die in allen deinen Projekten gelten?",
+    antworten: ["~/.claude/skills/", "./skills/", "/usr/local/skills/", "~/Documents/claude/"],
+    richtig: 0, erklaerung: "Persönliche Skills liegen in ~/.claude/skills/, Projekt-Skills in .claude/skills/ im Repo." },
+  { kurs: "skills", lektion: 2, frage: "Was bewirkt „disable-model-invocation: true“ im Frontmatter?",
+    antworten: ["Der Skill wird nur manuell per /name aufgerufen, nie automatisch", "Der Skill ist komplett deaktiviert", "Claude darf im Skill keine Tools nutzen", "Der Skill läuft ohne Sprachmodell"],
+    richtig: 0, erklaerung: "Sinnvoll für Skills, die nur auf ausdrücklichen Wunsch laufen sollen, z. B. ein Deployment." },
+  { kurs: "skills", lektion: 2, frage: "Warum packt man starre, immer gleiche Abläufe in ein Skript im Skill?",
+    antworten: ["Ein Skript ist zuverlässiger und spart Kontext gegenüber jedes Mal neu generiertem Code", "Weil Skills keinen Text enthalten dürfen", "Weil Claude Markdown nicht lesen kann", "Damit der Skill schneller geladen wird"],
+    richtig: 0, erklaerung: "Claude führt das Skript aus und sieht nur die Ausgabe. Das Ergebnis ist reproduzierbar und spart Kontext." },
+  { kurs: "skills", lektion: 3, frage: "Was unterscheidet einen Skill von der CLAUDE.md?",
+    antworten: ["Die CLAUDE.md ist immer geladen, ein Skill nur bei Bedarf", "Nichts, beides ist dasselbe", "Skills funktionieren nur mit MCP", "Die CLAUDE.md kann keine Befehle enthalten"],
+    richtig: 0, erklaerung: "Die CLAUDE.md gilt immer. Skills enthalten spezielles Wissen, das nur bei passenden Aufgaben geladen wird." },
+  { kurs: "skills", lektion: 4, frage: "Wie teilst du einen Skill am einfachsten mit allen im selben Projekt?",
+    antworten: ["Ihn in .claude/skills/ ablegen und ins Repo committen", "Die SKILL.md per E-Mail verschicken", "Ihn in die CLAUDE.md kopieren", "Gar nicht, Skills sind immer persönlich"],
+    richtig: 0, erklaerung: "Alles in .claude/skills/ wird mit dem Repo geteilt. Wer das Projekt nutzt, hat den Skill automatisch." },
+  { kurs: "skills", lektion: 4, frage: "Worauf solltest du bei Skills aus fremden Quellen achten?",
+    antworten: ["Sie können Skripte enthalten, also nur aus vertrauenswürdigen Quellen installieren und vorher prüfen", "Sie funktionieren nur auf Englisch", "Sie überschreiben deine CLAUDE.md", "Darauf muss man nicht achten"],
+    richtig: 0, erklaerung: "Skills können ausführbaren Code mitbringen. Schau sie dir vor der Installation an." },
+  { kurs: "skills", lektion: 5, frage: "Dein Skill wird nie automatisch verwendet. Was ist die häufigste Ursache?",
+    antworten: ["Die description ist zu vage", "Die Datei ist zu lang", "Der Ordnername ist zu kurz", "Der Computer muss neu gestartet werden"],
+    richtig: 0, erklaerung: "Claude wählt Skills über die description aus. Sie sollte klar sagen, was der Skill tut und wann er passt." },
+
+  // ---- Claude Code in Action ----
+  { kurs: "action", lektion: 0, frage: "Wie springst du zu einem früheren Stand der Session zurück?",
+    antworten: ["Zweimal Esc bzw. /rewind", "Strg + Z", "/undo all", "claude --back"],
+    richtig: 0, erklaerung: "Rewind setzt Gespräch und/oder Code auf einen früheren Checkpoint zurück." },
+  { kurs: "action", lektion: 0, frage: "Was wird durch Rewind NICHT rückgängig gemacht?",
+    antworten: ["Auswirkungen von Bash-Befehlen, z. B. gelöschte Dateien oder Datenbank-Änderungen", "Dateiänderungen durch Claudes Edit-Tool", "Der Gesprächsverlauf", "Neu angelegte Dateien durch das Write-Tool"],
+    richtig: 0, erklaerung: "Checkpoints erfassen nur Claudes eigene Dateiänderungen. Für alles andere brauchst du Git." },
+  { kurs: "action", lektion: 1, frage: "Was gehört eher NICHT in eine schlanke CLAUDE.md?",
+    antworten: ["Dinge, die Claude ohnehin selbst im Code sieht, z. B. „Das ist ein React-Projekt“", "Der Befehl, mit dem Tests laufen", "Projektspezifische No-Gos", "Konkrete Code-Konventionen"],
+    richtig: 0, erklaerung: "Jede Zeile kostet Kontext. Rein gehört nur, was Claude nicht selbst herausfinden kann." },
+  { kurs: "action", lektion: 2, frage: "Wofür ist „--dangerously-skip-permissions“ gedacht?",
+    antworten: ["Nur für isolierte Umgebungen wie Container, weil Claude dann nie nachfragt", "Für den normalen Alltag, damit es schneller geht", "Um Claude den Zugriff auf Dateien zu verbieten", "Um den Plan Mode zu aktivieren"],
+    richtig: 0, erklaerung: "Ohne Nachfragen kann Claude alles tun. Das ist nur dort sinnvoll, wo kein Schaden entstehen kann." },
+  { kurs: "action", lektion: 3, frage: "Warum nutzt man Hooks statt nur einer Regel in der CLAUDE.md?",
+    antworten: ["Hooks laufen garantiert (deterministisch), die CLAUDE.md ist nur eine Anweisung", "Hooks sind schneller zu schreiben", "Hooks ersetzen Git", "Hooks funktionieren ohne Claude Code"],
+    richtig: 0, erklaerung: "Was ausnahmslos passieren muss, z. B. Formatieren oder Tests, gehört in einen Hook." },
+  { kurs: "action", lektion: 3, frage: "Ein PreToolUse-Hook beendet sich mit „exit 2“. Was passiert?",
+    antworten: ["Die Aktion wird blockiert und die Fehlermeldung geht an Claude", "Die Aktion wird zweimal ausgeführt", "Claude Code stürzt ab", "Nichts, der Exit-Code wird ignoriert"],
+    richtig: 0, erklaerung: "Exit-Code 2 blockiert. Die Meldung aus stderr bekommt Claude zu sehen und kann darauf reagieren." },
+  { kurs: "action", lektion: 4, frage: "Wie startest du Claude Code ohne interaktive Oberfläche, z. B. in einem Skript?",
+    antworten: ["claude -p \"prompt\"", "claude --silent", "claude run", "claude --batch"],
+    richtig: 0, erklaerung: "Mit -p (headless) führt Claude den Prompt aus und gibt das Ergebnis zurück. Ideal für CI und Automationen." },
+  { kurs: "action", lektion: 5, frage: "Wie richtest du Claude für GitHub am schnellsten ein?",
+    antworten: ["Mit /install-github-app direkt in Claude Code", "Mit npm install github-claude", "Über eine E-Mail an den Support", "Das geht nur in der Desktop-App"],
+    richtig: 0, erklaerung: "Der Befehl installiert die GitHub-App, hinterlegt den Key und legt den Workflow an." },
+  { kurs: "action", lektion: 6, frage: "Was ist eine typische Falle bei unbeaufsichtigten Läufen?",
+    antworten: ["Tests werden so angepasst, dass sie grün sind, statt den Code zu fixen", "Claude arbeitet zu langsam", "Claude schreibt zu viele Kommentare", "Der Diff ist immer leer"],
+    richtig: 0, erklaerung: "Prüf im Diff besonders geänderte Tests und verbiete am besten ausdrücklich, Tests zu verändern." },
+  { kurs: "action", lektion: 7, frage: "Wofür eignen sich Plugins?",
+    antworten: ["Um Skills, Subagents, Hooks und MCP-Server gebündelt mit dem Team zu teilen", "Um Claude schneller zu machen", "Um das Farbschema zu ändern", "Nur für Browser-Erweiterungen"],
+    richtig: 0, erklaerung: "Ein Plugin bündelt dein Setup, damit das ganze Team es mit einem Befehl installieren kann." }
+];
+
+const BEFEHLE = [
+  { befehl: "claude", text: "Startet Claude Code im aktuellen Ordner." },
+  { befehl: "claude -c  ·  claude -r", text: "Letzte Unterhaltung fortsetzen bzw. eine frühere auswählen." },
+  { befehl: "claude -p \"…\"", text: "Headless Mode: Prompt ausführen ohne interaktive Oberfläche." },
+  { befehl: "/init", text: "Erstellt eine CLAUDE.md für das Projekt." },
+  { befehl: "/clear", text: "Verwirft den Gesprächsverlauf, frischer Start." },
+  { befehl: "/compact", text: "Fasst den Verlauf zusammen und spart Kontext." },
+  { befehl: "/context", text: "Zeigt, wie voll das Kontextfenster ist." },
+  { befehl: "Esc  ·  Esc Esc", text: "Claude unterbrechen bzw. zu einem Checkpoint zurückspringen." },
+  { befehl: "Shift + Tab", text: "Wechselt die Modi, u. a. in den Plan Mode." },
+  { befehl: "@datei  ·  !befehl", text: "Datei in den Prompt holen bzw. Shell-Befehl direkt ausführen." },
+  { befehl: "/code-review  ·  /security-review", text: "Änderungen auf Bugs bzw. Sicherheitslücken prüfen lassen." },
+  { befehl: "/mcp  ·  /hooks  ·  /permissions", text: "MCP-Server, aktive Hooks und Berechtigungen anzeigen." },
+  { befehl: "~/.claude/skills/  ·  .claude/skills/", text: "Ablageort für persönliche bzw. Projekt-Skills." }
+];
+
+function kursName(id) { const k = KURSE.find(k => k.id === id); return k ? k.titel : ""; }
+function mischen(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+
+</script>
+<script>
+// Ausführliche Lerninhalte pro Kurs. Jede Lektion: titel, min (Lesezeit), kurz, inhalt (HTML), merke (Liste), probier (Übung)
+const LEKTIONEN = {
+cc101: [
+{
+titel: "Was ist Claude Code?", min: 4,
+kurz: "Ein KI-Agent, der direkt in deinem Projekt arbeitet, statt nur Antworten in einen Chat zu schreiben.",
+inhalt: `
+<p>Claude Code ist ein <b>KI-Coding-Agent</b>, der im Terminal läuft. Es gibt ihn auch in VS Code, JetBrains, als Desktop-App und im Browser. Du beschreibst in normaler Sprache, was du willst, und Claude erledigt die Arbeit direkt in deinem Projekt.</p>
+<h4>Chat vs. Agent</h4>
+<div class="vergleich">
+  <div><b>Chat-Assistent</b><ul><li>Du kopierst Code hinein</li><li>Er schlägt eine Lösung vor</li><li>Du kopierst sie zurück und testest selbst</li></ul></div>
+  <div><b>Claude Code (Agent)</b><ul><li>Liest selbst die passenden Dateien</li><li>Ändert Code direkt im Projekt</li><li>Führt Tests und Befehle aus und prüft das Ergebnis</li></ul></div>
+</div>
+<p>Der große Unterschied: Claude Code <b>handelt</b>. Es sucht sich den nötigen Kontext, macht Änderungen und kontrolliert, ob sie funktionieren. Du bleibst dabei der Chef. Vor riskanten Aktionen fragt Claude um Erlaubnis.</p>
+<h4>Wofür du es nutzen kannst</h4>
+<ul>
+<li><b>Code verstehen:</b> „Erklär mir, wie die Anmeldung in diesem Projekt funktioniert.“</li>
+<li><b>Features bauen:</b> „Füge eine Suchfunktion zur Produktliste hinzu.“</li>
+<li><b>Bugs fixen:</b> Fehlermeldung einfügen und „Behebe das“ schreiben.</li>
+<li><b>Routinearbeit:</b> Tests schreiben, umbenennen, Commit-Messages, Dokumentation.</li>
+</ul>`,
+merke: ["Claude Code ist ein Agent: Er liest, ändert, führt aus und prüft.", "Du steuerst mit normaler Sprache, ganz ohne spezielle Syntax.", "Vor riskanten Aktionen fragt Claude nach deiner Erlaubnis."],
+probier: "Überleg dir drei Aufgaben aus deinem Alltag, die du bisher per Copy-Paste mit einem Chat gelöst hast. Diese eignen sich perfekt für deine ersten Versuche."
+},
+{
+titel: "Wie Claude Code arbeitet", min: 5,
+kurz: "Der agentische Loop: Kontext sammeln, handeln, Ergebnis prüfen und das so lange, bis die Aufgabe erledigt ist.",
+inhalt: `
+<p>Hinter jeder Aufgabe steckt derselbe Kreislauf, der <b>agentische Loop</b>:</p>
+<div class="loop"><span>1 · Kontext sammeln</span><i>→</i><span>2 · Handeln</span><i>→</i><span>3 · Prüfen</span><i>↺</i></div>
+<ol>
+<li><b>Kontext sammeln:</b> Claude durchsucht das Projekt, liest Dateien und schaut sich die Struktur an.</li>
+<li><b>Handeln:</b> Es ändert Dateien oder führt Befehle aus.</li>
+<li><b>Prüfen:</b> Es startet Tests, liest Fehlermeldungen und entscheidet, ob es fertig ist oder noch einmal ansetzen muss.</li>
+</ol>
+<h4>Tools: die Hände des Agenten</h4>
+<p>Das Sprachmodell selbst kann nur Text erzeugen. Damit es handeln kann, bekommt es <b>Tools</b>:</p>
+<table class="tbl"><tr><td><code>Read</code> / <code>Grep</code> / <code>Glob</code></td><td>Dateien lesen und durchsuchen</td></tr>
+<tr><td><code>Edit</code> / <code>Write</code></td><td>Dateien ändern oder neu anlegen</td></tr>
+<tr><td><code>Bash</code></td><td>Terminal-Befehle ausführen, z. B. Tests oder git</td></tr>
+<tr><td><code>WebFetch</code> / <code>WebSearch</code></td><td>Webseiten und Dokumentation lesen</td></tr>
+<tr><td>Agent / Subagents</td><td>Teilaufgaben an Helfer delegieren</td></tr></table>
+<h4>Berechtigungen</h4>
+<p>Lesen ist meist erlaubt. Bevor Claude Dateien ändert oder Befehle ausführt, fragt es standardmäßig nach. Du kannst einmalig zustimmen, für die Session erlauben oder ablehnen. Wenn du ablehnst, schlägt Claude einen anderen Weg vor.</p>`,
+merke: ["Loop: Kontext sammeln → handeln → prüfen, so lange, bis die Aufgabe gelöst ist.", "Tools wie Read, Edit und Bash machen das Modell zum Agenten.", "Gib Claude eine Möglichkeit zum Prüfen, z. B. Tests. Dann werden die Ergebnisse deutlich besser."],
+probier: "Frag Claude in einem Projekt: „Wie ist dieses Projekt aufgebaut?“ Beobachte, welche Tools es nacheinander nutzt."
+},
+{
+titel: "Installation & erster Start", min: 4,
+kurz: "Claude Code installieren, anmelden und im Projektordner starten.",
+inhalt: `
+<h4>Voraussetzungen</h4>
+<ul><li>macOS, Linux oder Windows</li><li>Ein Claude-Abo (Pro, Max, Team oder Enterprise) oder ein API-Key aus der Claude Console</li><li>Ein Terminal und ein Projektordner</li></ul>
+<h4>Installieren</h4>
+<p>Empfohlen ist der native Installer (macOS / Linux):</p>
+<pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre>
+<p>Alternativen:</p>
+<pre><code># Homebrew (macOS)
+brew install --cask claude-code
+
+# npm (benötigt Node.js 22+, ohne sudo)
+npm install -g @anthropic-ai/claude-code
+
+# Windows (PowerShell)
+irm https://claude.ai/install.ps1 | iex</code></pre>
+<h4>Starten</h4>
+<pre><code>cd mein-projekt
+claude</code></pre>
+<p>Beim ersten Start meldest du dich im Browser an. Danach siehst du die Eingabezeile und kannst loslegen.</p>
+<div class="tipp"><b>Tipp:</b> Starte Claude immer <b>im Projektordner</b>. Dieser Ordner bestimmt, worauf Claude zugreifen kann und welche CLAUDE.md geladen wird.</div>
+<h4>Nützlich zu wissen</h4>
+<table class="tbl"><tr><td><code>claude -c</code></td><td>Letzte Unterhaltung fortsetzen</td></tr>
+<tr><td><code>claude -r</code></td><td>Eine frühere Unterhaltung auswählen und fortsetzen</td></tr>
+<tr><td><code>claude doctor</code></td><td>Installation überprüfen</td></tr>
+<tr><td><code>/help</code></td><td>Alle Befehle anzeigen</td></tr></table>`,
+merke: ["Am einfachsten installierst du mit dem nativen Installer.", "Starte mit claude im Projektordner.", "Mit claude -c machst du da weiter, wo du aufgehört hast."],
+probier: "Installiere Claude Code, wechsle in einen beliebigen Projektordner, starte claude und tippe /help."
+},
+{
+titel: "Dein erster Prompt", min: 5,
+kurz: "Gute Prompts sind konkret, geben Kontext und sagen, woran man Erfolg erkennt.",
+inhalt: `
+<p>Du sprichst mit Claude wie mit einem erfahrenen Kollegen, der dein Projekt noch nicht kennt. Je klarer die Aufgabe, desto besser das Ergebnis.</p>
+<div class="vergleich">
+<div class="schlecht"><b>✗ Vage</b><p>„Mach die Suche besser.“</p></div>
+<div class="gut"><b>✓ Konkret</b><p>„Die Suche in <code>@src/search.ts</code> findet keine Ergebnisse, wenn man Großbuchstaben benutzt. Mach sie unabhängig von Groß-/Kleinschreibung und ergänze einen Test dafür.“</p></div>
+</div>
+<h4>Die Bausteine eines guten Prompts</h4>
+<ul>
+<li><b>Was</b> soll passieren?</li>
+<li><b>Wo</b>? Dateien mit <code>@</code> erwähnen, z. B. <code>@src/app.ts</code></li>
+<li><b>Warum</b> bzw. Kontext: Fehlermeldung, Screenshot, Anforderung</li>
+<li><b>Wann ist es fertig?</b> „Alle Tests müssen grün sein.“</li>
+</ul>
+<h4>Praktische Eingaben</h4>
+<table class="tbl">
+<tr><td><code>@datei</code></td><td>Datei gezielt in den Kontext holen</td></tr>
+<tr><td><code>!befehl</code></td><td>Shell-Befehl direkt ausführen, z. B. <code>!git status</code></td></tr>
+<tr><td>Bild einfügen</td><td>Screenshot mit <kbd>Ctrl</kbd>+<kbd>V</kbd> einfügen, ideal für UI-Fehler</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Claude unterbrechen, um umzusteuern</td></tr>
+<tr><td><kbd>Esc</kbd> <kbd>Esc</kbd></td><td>Bei leerer Eingabezeile: zu einem früheren Stand zurückspringen</td></tr></table>
+<div class="tipp"><b>Tipp:</b> Unterbrich ruhig früh. Wenn Claude in die falsche Richtung läuft, drückst du <kbd>Esc</kbd> und schreibst, was du stattdessen willst. Das spart Zeit und Kontext.</div>`,
+merke: ["Konkret statt vage: Was, wo, warum und wann ist es fertig.", "Mit @ holst du Dateien gezielt in den Kontext.", "Mit Esc unterbrichst du Claude, mit Esc Esc gehst du zurück."],
+probier: "Lass Claude eine kleine Änderung machen und nenne dabei ausdrücklich ein Erfolgskriterium, z. B. „…und führe danach die Tests aus“."
+},
+{
+titel: "Tägliche Workflows", min: 6,
+kurz: "Erkunden → planen → umsetzen → committen. Für größere Aufgaben ist der Plan Mode dein bester Freund.",
+inhalt: `
+<p>Für alles, was größer als eine Kleinigkeit ist, hat sich dieser Ablauf bewährt:</p>
+<ol class="schritte">
+<li><b>Erkunden:</b> „Lies dir an, wie das Bezahlsystem aufgebaut ist. Noch nichts ändern.“</li>
+<li><b>Planen:</b> Mit dem Plan Mode einen Plan erstellen lassen und ihn prüfen.</li>
+<li><b>Umsetzen:</b> Plan freigeben, Claude arbeitet ihn Schritt für Schritt ab und testet.</li>
+<li><b>Committen:</b> „Erstelle einen Commit mit einer passenden Message.“</li>
+</ol>
+<h4>Plan Mode</h4>
+<p>Mit <kbd>Shift</kbd>+<kbd>Tab</kbd> wechselst du zwischen den Modi. Im <b>Plan Mode</b> darf Claude nur lesen und recherchieren, aber nichts verändern. Am Ende legt es dir einen Plan vor, den du anpassen oder freigeben kannst.</p>
+<div class="tipp"><b>Wann Plan Mode?</b> Bei Änderungen über mehrere Dateien, wenn du unsicher bist, wie du vorgehen sollst, oder wenn du Claude erst verstehen lassen willst, bevor es loslegt.</div>
+<h4>Weitere typische Workflows</h4>
+<ul>
+<li><b>Test-first:</b> Erst Tests schreiben lassen, die fehlschlagen, dann den Code, bis sie grün sind.</li>
+<li><b>Bug-Fix:</b> Fehlermeldung oder Stacktrace einfügen und „Finde die Ursache und behebe sie“ schreiben.</li>
+<li><b>Visuell:</b> Screenshot eines Designs einfügen, Claude baut es nach und vergleicht.</li>
+<li><b>Git:</b> Claude kann Branches anlegen, Commits schreiben und Pull Requests erstellen.</li>
+</ul>`,
+merke: ["Erkunden → planen → umsetzen → committen.", "Shift+Tab wechselt in den Plan Mode, dort wird nur gelesen und geplant.", "Prüfe Pläne, bevor Claude größere Änderungen macht."],
+probier: "Wechsle mit Shift+Tab in den Plan Mode und lass Claude eine kleine neue Funktion planen. Lies den Plan und gib Feedback, bevor du ihn freigibst."
+},
+{
+titel: "Kontext-Management", min: 5,
+kurz: "Das Kontextfenster ist Claudes Arbeitsgedächtnis. Halte es sauber, dann bleiben die Ergebnisse gut.",
+inhalt: `
+<p>Alles, was Claude in einer Session sieht, landet im <b>Kontextfenster</b>: deine Nachrichten, gelesene Dateien, Befehlsausgaben und die CLAUDE.md. Das Fenster ist begrenzt. Ist es voll mit altem, unwichtigem Material, sinkt die Qualität.</p>
+<h4>Deine Werkzeuge</h4>
+<table class="tbl">
+<tr><td><code>/context</code></td><td>Zeigt, wie voll der Kontext ist und womit</td></tr>
+<tr><td><code>/clear</code></td><td>Löscht den Verlauf, frischer Start für eine neue Aufgabe</td></tr>
+<tr><td><code>/compact</code></td><td>Fasst den bisherigen Verlauf zusammen und behält das Wichtige</td></tr>
+<tr><td><code>/compact Fokus auf die API-Änderungen</code></td><td>Zusammenfassen mit eigenem Schwerpunkt</td></tr></table>
+<p>Wird der Kontext knapp, fasst Claude Code automatisch zusammen (Auto-Compact).</p>
+<h4>Faustregeln</h4>
+<ul>
+<li><b>Eine Aufgabe = eine Session.</b> Neue Aufgabe? <code>/clear</code>.</li>
+<li><b>Gezielt statt alles:</b> Mit <code>@datei</code> genau das liefern, was gebraucht wird.</li>
+<li><b>Recherche auslagern:</b> Subagents durchsuchen viel, geben aber nur das Ergebnis zurück.</li>
+<li><b>Wichtiges festhalten:</b> Was in jeder Session gelten soll, gehört in die CLAUDE.md.</li>
+</ul>`,
+merke: ["Der Kontext ist begrenzt. Altes Material verschlechtert die Ergebnisse.", "/clear für eine neue Aufgabe, /compact zum Zusammenfassen.", "Mit /context siehst du, wie voll der Kontext ist."],
+probier: "Arbeite eine Weile, tippe dann /context und schau dir an, was am meisten Platz braucht. Probier danach /compact aus."
+},
+{
+titel: "Code Review", min: 4,
+kurz: "Claude als zweites Paar Augen: Änderungen prüfen, bevor sie live gehen.",
+inhalt: `
+<p>Claude kann nicht nur Code schreiben, sondern auch prüfen, deinen eigenen wie den von Kollegen.</p>
+<h4>So geht's</h4>
+<pre><code>Schau dir die Änderungen in git diff main an.
+Achte auf Bugs, Sicherheitsprobleme und unklare Namen.
+Sortiere die Funde nach Schwere.</code></pre>
+<ul>
+<li><b>Frische Augen:</b> Lass Code in einer neuen Session oder von einem Subagent reviewen, nicht in derselben Session, die ihn geschrieben hat. So ist Claude weniger voreingenommen.</li>
+<li><b>Eingebaute Helfer:</b> <code>/code-review</code> (Kurzform <code>/review</code>) prüft deine Änderungen auf Bugs, <code>/security-review</code> gezielt auf Sicherheitslücken.</li>
+<li><b>Automatisch im Team:</b> Über GitHub Actions kann Claude jeden Pull Request reviewen (mehr dazu in „Claude Code in Action“).</li>
+</ul>
+<div class="tipp"><b>Tipp:</b> Bitte um konkrete Funde mit Datei und Zeile, keine allgemeinen Ratschläge. Und entscheide selbst, welche Funde du umsetzt.</div>`,
+merke: ["Reviews am besten in einer frischen Session oder per Subagent.", "/code-review prüft auf Bugs, /security-review auf Sicherheitsprobleme.", "Konkrete Funde mit Datei und Zeile anfordern."],
+probier: "Mach eine kleine Änderung, starte eine neue Session mit /clear und lass Claude die Änderung reviewen."
+},
+{
+titel: "CLAUDE.md: Claudes Gedächtnis", min: 6,
+kurz: "Eine Datei mit Anweisungen, die zu Beginn jeder Session automatisch geladen wird.",
+inhalt: `
+<p>Claude startet jede Session ohne Erinnerung an frühere Sessions. Die <b>CLAUDE.md</b> löst das: Sie wird automatisch geladen und enthält, was Claude über dein Projekt wissen muss.</p>
+<h4>Erstellen</h4>
+<p>Tippe <code>/init</code>. Claude analysiert das Projekt und schreibt eine erste Version. Danach passt du sie selbst an.</p>
+<h4>Was gehört hinein?</h4>
+<pre><code># Projekt: Shop-Frontend
+
+## Befehle
+- npm run dev    → Entwicklungsserver
+- npm test       → Tests (vor jedem Commit ausführen)
+
+## Konventionen
+- TypeScript, keine any-Typen
+- Komponenten in src/components/, eine pro Datei
+
+## Wichtig
+- Niemals direkt auf main pushen
+- API-Keys liegen in .env, diese Datei nie ändern</code></pre>
+<h4>Wo sie liegen kann</h4>
+<table class="tbl">
+<tr><td><code>~/.claude/CLAUDE.md</code></td><td>Persönlich, gilt für alle deine Projekte</td></tr>
+<tr><td><code>./CLAUDE.md</code> oder <code>./.claude/CLAUDE.md</code></td><td>Projekt, wird mit ins Repo eingecheckt und gilt fürs ganze Team</td></tr>
+<tr><td><code>unterordner/CLAUDE.md</code></td><td>Wird nachgeladen, sobald Claude Dateien in diesem Ordner liest oder bearbeitet</td></tr></table>
+<div class="tipp"><b>Halte sie schlank!</b> Die CLAUDE.md belegt in jeder Session Kontext. Schreib nur hinein, was wirklich immer gilt. Spezialwissen gehört in Skills.</div>`,
+merke: ["Die CLAUDE.md wird in jeder Session automatisch geladen.", "/init erstellt eine erste Version.", "Kurz und knapp: Befehle, Konventionen, No-Gos."],
+probier: "Führe /init in einem Projekt aus, lies das Ergebnis und ergänze eine Regel, die dir wichtig ist."
+},
+{
+titel: "Subagents", min: 5,
+kurz: "Spezialisierte Helfer mit eigenem Kontextfenster. Sie erledigen Teilaufgaben und liefern nur das Ergebnis zurück.",
+inhalt: `
+<p>Ein <b>Subagent</b> ist ein eigener Claude, an den die Haupt-Session eine Aufgabe abgibt. Er hat sein <b>eigenes Kontextfenster</b>: Er kann 50 Dateien durchsuchen, gibt aber nur eine kurze Zusammenfassung zurück. So bleibt dein Hauptkontext sauber.</p>
+<h4>Wofür?</h4>
+<ul><li>Große Recherchen im Code („Wo wird überall X verwendet?“)</li><li>Unabhängige Reviews</li><li>Mehrere Aufgaben parallel</li></ul>
+<p>Claude Code bringt eingebaute Subagents mit, z. B. einen zum Erkunden der Codebasis. Eigene legst du als Markdown-Datei an: in <code>.claude/agents/</code> fürs Projekt oder in <code>~/.claude/agents/</code> für dich persönlich.</p>
+<pre><code>---
+name: code-reviewer
+description: Prüft Code-Änderungen auf Bugs und Lesbarkeit.
+  Nutze ihn nach größeren Änderungen.
+tools: Read, Grep, Glob
+---
+Du bist ein erfahrener Reviewer. Prüfe die Änderungen
+und liste konkrete Probleme mit Datei und Zeile auf.</code></pre>
+<p>Die <code>description</code> entscheidet, wann Claude den Subagent automatisch einsetzt. Pflicht sind nur <code>name</code> und <code>description</code>. Mit dem optionalen Feld <code>tools</code> beschränkst du, was er darf. Ein Reviewer braucht z. B. keine Schreibrechte.</p>`,
+merke: ["Subagents haben ein eigenes Kontextfenster.", "Sie geben nur das Ergebnis zurück, nicht den ganzen Suchweg.", "Eigene Subagents legst du als Datei in .claude/agents/ an."],
+probier: "Bitte Claude: „Nutze einen Subagent, um herauszufinden, wo in diesem Projekt Fehler behandelt werden.“"
+},
+{
+titel: "Skills, MCP & Hooks im Überblick", min: 6,
+kurz: "Drei Wege, Claude zu erweitern: Wissen paketieren, externe Tools anbinden, Abläufe erzwingen.",
+inhalt: `
+<h4>Skills: paketiertes Know-how</h4>
+<p>Ein Skill ist ein Ordner mit einer <code>SKILL.md</code>, die beschreibt, wie eine bestimmte Aufgabe erledigt wird, z. B. „Release-Notes schreiben“. Claude lädt ihn nur, wenn er gebraucht wird. Ausführlich dazu: Kurs „Introduction to Agent Skills“.</p>
+<h4>MCP: Claude mit der Außenwelt verbinden</h4>
+<p>Das <b>Model Context Protocol</b> ist ein offener Standard, mit dem Claude externe Tools nutzen kann: Browser, Datenbanken, Jira, Notion, Figma und mehr.</p>
+<pre><code># Browser-Steuerung mit Playwright hinzufügen
+claude mcp add --transport stdio playwright -- npx @playwright/mcp@latest
+
+# Remote-Server per HTTP
+claude mcp add --transport http notion https://mcp.notion.com/mcp
+
+claude mcp list      # alle Server anzeigen</code></pre>
+<p>In der Session zeigt <code>/mcp</code> den Status. Mit <code>--scope project</code> landet die Konfiguration in <code>.mcp.json</code> und wird mit dem Team geteilt.</p>
+<h4>Hooks: Regeln, die immer greifen</h4>
+<p>Hooks sind Befehle, die automatisch bei bestimmten Ereignissen laufen, z. B. nach jeder Dateiänderung. Anders als Anweisungen in der CLAUDE.md werden sie <b>garantiert</b> ausgeführt.</p>
+<table class="tbl">
+<tr><td><code>PreToolUse</code></td><td>Vor einer Aktion, kann sie auch blockieren</td></tr>
+<tr><td><code>PostToolUse</code></td><td>Nach einer Aktion, z. B. Code formatieren</td></tr>
+<tr><td><code>Stop</code></td><td>Wenn Claude fertig sein will, z. B. Tests erzwingen</td></tr>
+<tr><td><code>SessionStart</code></td><td>Beim Start einer Session</td></tr></table>
+<p>Hooks werden in <code>.claude/settings.json</code> eingetragen. Mit <code>/hooks</code> siehst du, welche aktiv sind. Beispiele dazu in „Claude Code in Action“.</p>`,
+merke: ["Skills = Wissen, das bei Bedarf geladen wird.", "MCP = externe Tools und Datenquellen anbinden.", "Hooks = garantierte, automatische Abläufe."],
+probier: "Füge mit claude mcp add einen MCP-Server hinzu und prüfe mit /mcp, ob er verbunden ist."
+}
+],
+
+skills: [
+{
+titel: "Was sind Skills?", min: 5,
+kurz: "Ordner mit Anweisungen, Skripten und Ressourcen, die Claude genau dann lädt, wenn sie gebraucht werden.",
+inhalt: `
+<p>Stell dir vor, du erklärst Claude jedes Mal aufs Neue, wie dein Team Release-Notes schreibt: welches Format, welcher Ton, welche Abschnitte. Ein <b>Skill</b> hält dieses Wissen einmal fest, und Claude nutzt es automatisch, sobald es passt.</p>
+<h4>Aufbau</h4>
+<pre><code>release-notes/
+├── SKILL.md          ← Pflicht: Beschreibung + Anleitung
+├── vorlage.md        ← optional: Vorlagen, Beispiele
+└── scripts/
+    └── changelog.sh  ← optional: Skripte</code></pre>
+<h4>Progressive Disclosure: das Prinzip dahinter</h4>
+<p>Skills belegen fast keinen Kontext, bis sie gebraucht werden. Das funktioniert in drei Stufen:</p>
+<ol class="schritte">
+<li><b>Immer geladen:</b> Nur <code>name</code> und <code>description</code> aller Skills, also ein paar Zeilen.</li>
+<li><b>Bei Bedarf:</b> Passt eine Aufgabe zur Beschreibung, liest Claude die komplette <code>SKILL.md</code>.</li>
+<li><b>Nur wenn nötig:</b> Zusatzdateien und Skripte werden erst gelesen oder ausgeführt, wenn die Anleitung darauf verweist.</li>
+</ol>
+<p>Deshalb kannst du viele Skills installieren, ohne Claude zu überladen.</p>
+<div class="tipp"><b>Skills sind ein offener Standard.</b> Sie funktionieren in Claude Code, in der Claude-App und über die API.</div>`,
+merke: ["Ein Skill ist ein Ordner mit einer SKILL.md.", "Progressive Disclosure: Erst kennt Claude nur Name und Beschreibung, der Rest kommt bei Bedarf.", "Viele Skills sind kein Problem für den Kontext."],
+probier: "Überleg dir eine Aufgabe, die du Claude immer wieder gleich erklärst. Das ist dein erster Skill-Kandidat."
+},
+{
+titel: "Deinen ersten Skill erstellen", min: 6,
+kurz: "Eine SKILL.md mit Frontmatter (name, description) und darunter die Anleitung. Fertig.",
+inhalt: `
+<h4>1. Ordner anlegen</h4>
+<table class="tbl">
+<tr><td><code>~/.claude/skills/</code></td><td>Persönlich, gilt in all deinen Projekten</td></tr>
+<tr><td><code>.claude/skills/</code></td><td>Im Projekt, wird über das Repo mit dem Team geteilt</td></tr></table>
+<pre><code>mkdir -p ~/.claude/skills/commit-message</code></pre>
+<h4>2. SKILL.md schreiben</h4>
+<pre><code>---
+name: commit-message
+description: Schreibt Commit-Messages im Conventional-Commits-
+  Format. Nutze diesen Skill, wenn der Nutzer einen Commit
+  erstellen oder eine Commit-Message formulieren möchte.
+---
+
+# Commit-Messages schreiben
+
+1. Lies die Änderungen mit git diff --staged.
+2. Wähle den Typ: feat, fix, docs, refactor, test oder chore.
+3. Format: typ(bereich): kurze Beschreibung im Imperativ
+4. Maximal 72 Zeichen in der ersten Zeile.
+5. Bei größeren Änderungen: Leerzeile, dann Stichpunkte.
+
+## Beispiel
+feat(warenkorb): Mengenänderung direkt in der Liste</code></pre>
+<h4>Die Felder im Frontmatter</h4>
+<ul>
+<li><b>description:</b> das wichtigste Feld. Es sagt, <b>was</b> der Skill tut <b>und wann</b> er genutzt werden soll. Daran erkennt Claude, wann der Skill passt.</li>
+<li><b>name:</b> optional. Ohne Angabe wird der Ordnername verwendet. Am besten klein geschrieben, mit Bindestrichen.</li>
+</ul>
+<h4>3. Nutzen</h4>
+<p>Neue Skills werden sofort erkannt, auch in der laufenden Session. Claude nutzt den Skill automatisch, wenn deine Aufgabe passt. Du kannst ihn auch direkt aufrufen: <code>/commit-message</code>.</p>`,
+merke: ["Persönlich: ~/.claude/skills/, Projekt: .claude/skills/", "Das wichtigste Feld ist die description, name ist optional.", "Die description sagt, was der Skill tut und wann er genutzt werden soll."],
+probier: "Lege den Commit-Message-Skill von oben an, mach eine Änderung und sag Claude einfach „Commit das“."
+},
+{
+titel: "Konfiguration & Multi-File-Skills", min: 6,
+kurz: "Zusätzliche Optionen im Frontmatter und Skills, die aus mehreren Dateien und Skripten bestehen.",
+inhalt: `
+<h4>Optionale Felder im Frontmatter</h4>
+<table class="tbl">
+<tr><td><code>allowed-tools</code></td><td>Welche Tools Claude im Skill ohne Nachfrage nutzen darf, z. B. <code>Read, Grep</code></td></tr>
+<tr><td><code>disable-model-invocation</code></td><td><code>true</code> = nur manuell per <code>/name</code> aufrufbar, nie automatisch. Sinnvoll z. B. für Deployments.</td></tr></table>
+<h4>Mehrere Dateien</h4>
+<p>Halte die SKILL.md kurz und lagere Details aus. Claude liest sie erst, wenn sie gebraucht werden:</p>
+<pre><code>pdf-bericht/
+├── SKILL.md
+├── referenz/
+│   ├── styleguide.md
+│   └── beispiele.md
+└── scripts/
+    └── erzeuge_pdf.py</code></pre>
+<p>In der SKILL.md verweist du gezielt darauf:</p>
+<pre><code>## Ablauf
+1. Lies referenz/styleguide.md für Farben und Schriften.
+2. Erzeuge das PDF mit: python scripts/erzeuge_pdf.py input.md
+3. Nur bei Unsicherheit: Beispiele in referenz/beispiele.md ansehen.</code></pre>
+<h4>Warum Skripte?</h4>
+<p>Für Dinge, die immer exakt gleich laufen sollen (Dateien umwandeln, Daten validieren), ist ein Skript zuverlässiger und sparsamer als jedes Mal neu generierter Code. Claude führt das Skript aus und sieht nur die Ausgabe.</p>`,
+merke: ["SKILL.md kurz halten, Details in Zusatzdateien auslagern.", "Skripte für Aufgaben, die immer gleich ablaufen müssen.", "disable-model-invocation: true heißt, der Skill wird nur manuell aufgerufen."],
+probier: "Erweitere deinen ersten Skill um eine Datei beispiele.md und verweise in der SKILL.md darauf."
+},
+{
+titel: "Skills vs. andere Features", min: 5,
+kurz: "Wann nimmst du einen Skill und wann lieber CLAUDE.md, Subagent, Hook oder MCP?",
+inhalt: `
+<table class="tbl gross">
+<tr><th>Feature</th><th>Wann geladen / aktiv?</th><th>Nutze es für …</th></tr>
+<tr><td><b>CLAUDE.md</b></td><td>Immer, in jeder Session</td><td>Regeln und Fakten, die <i>immer</i> gelten (Befehle, Konventionen)</td></tr>
+<tr><td><b>Skill</b></td><td>Nur, wenn die Aufgabe passt</td><td>Spezielles Know-how und Abläufe für bestimmte Aufgaben</td></tr>
+<tr><td><b>Subagent</b></td><td>Wenn delegiert wird, mit eigenem Kontext</td><td>Abgeschlossene Teilaufgaben, Recherche, unabhängige Reviews</td></tr>
+<tr><td><b>Hook</b></td><td>Automatisch bei Ereignissen, garantiert</td><td>Dinge, die <i>ausnahmslos</i> passieren müssen (Formatieren, Tests, Schutz)</td></tr>
+<tr><td><b>MCP</b></td><td>Als Tool dauerhaft verfügbar</td><td>Zugriff auf externe Systeme (Datenbank, Browser, Jira)</td></tr></table>
+<h4>Faustregeln</h4>
+<ul>
+<li>„Claude soll das <b>immer wissen</b>“ → CLAUDE.md</li>
+<li>„Claude soll wissen, <b>wie</b> man X macht, wenn X dran ist“ → Skill</li>
+<li>„Das <b>muss</b> passieren, egal was“ → Hook</li>
+<li>„Claude braucht <b>Zugriff</b> auf System Y“ → MCP</li>
+<li>„Das soll <b>jemand anderes</b> abarbeiten, ohne meinen Kontext zu füllen“ → Subagent</li>
+</ul>
+<div class="tipp"><b>Kombinieren erlaubt:</b> Ein Skill kann ein MCP-Tool nutzen, ein Subagent kann Skills verwenden. Die Features ergänzen sich.</div>`,
+merke: ["CLAUDE.md = immer, Skill = bei Bedarf.", "Hook = garantiert, MCP = externer Zugriff, Subagent = eigener Kontext.", "Die Features lassen sich kombinieren."],
+probier: "Schau in deine CLAUDE.md: Gibt es Abschnitte, die nur für eine bestimmte Aufgabe gelten? Die wären als Skill besser aufgehoben."
+},
+{
+titel: "Skills teilen", min: 4,
+kurz: "Vom persönlichen Skill zum Team-Standard: über das Repo, als Plugin oder unternehmensweit.",
+inhalt: `
+<h4>Drei Wege</h4>
+<ol class="schritte">
+<li><b>Im Projekt-Repo:</b> Skill in <code>.claude/skills/</code> ablegen und committen. Jeder, der das Repo nutzt, hat ihn automatisch.</li>
+<li><b>Als Plugin:</b> Mehrere Skills (plus Subagents, Hooks, MCP-Server) zu einem Plugin bündeln und über einen Marketplace verteilen. Gut für Skills, die in vielen Projekten gebraucht werden.</li>
+<li><b>Unternehmensweit:</b> Admins können Skills über verwaltete Einstellungen für die ganze Organisation bereitstellen.</li>
+</ol>
+<h4>Plugin installieren</h4>
+<pre><code>/plugin marketplace add meine-firma/claude-plugins
+/plugin install team-skills@meine-firma</code></pre>
+<div class="tipp"><b>Bevor du teilst:</b> Teste den Skill mit ein paar typischen Aufgaben. Prüfe, ob er zuverlässig auslöst, und schreib klare Anleitungen, denn auch Kollegen sollen verstehen, was er tut.</div>
+<div class="warn"><b>Vorsicht bei fremden Skills:</b> Skills können Skripte enthalten. Installiere nur Skills aus vertrauenswürdigen Quellen und schau sie dir vorher an.</div>`,
+merke: ["Teilen im Team: .claude/skills/ ins Repo committen.", "Projektübergreifend teilen: als Plugin.", "Fremde Skills vor dem Installieren prüfen."],
+probier: "Lege einen Skill in .claude/skills/ eines Projekts ab und committe ihn. Damit steht er allen im Team zur Verfügung."
+},
+{
+titel: "Troubleshooting", min: 4,
+kurz: "Der Skill wird nicht genutzt oder macht etwas Falsches? Hier findest du die häufigsten Ursachen.",
+inhalt: `
+<h4>Problem: Der Skill wird nie automatisch genutzt</h4>
+<ul>
+<li><b>Ursache Nr. 1: Die description ist zu vage.</b> „Hilft bei Dokumenten“ reicht nicht. Besser: „Erstellt Rechnungen als PDF. Nutze ihn, wenn der Nutzer eine Rechnung, ein Angebot oder eine Quittung erstellen möchte.“</li>
+<li>Nenne die <b>Wörter, die Nutzer typischerweise verwenden</b>.</li>
+<li>Prüfe, ob die Datei exakt <code>SKILL.md</code> heißt und im richtigen Ordner liegt.</li>
+<li>Ist das <b>YAML-Frontmatter gültig</b>? Es muss mit <code>---</code> beginnen und enden.</li>
+<li>Taucht ein neuer Skill nicht auf, lade die Skills mit <code>/reload-skills</code> neu.</li>
+</ul>
+<h4>Problem: Der Skill wird bei falschen Aufgaben genutzt</h4>
+<ul><li>Die description ist zu breit. Grenze sie ein und schreib auch dazu, wann der Skill <i>nicht</i> passt.</li><li>Zwei Skills mit ähnlicher Beschreibung? Mach die Unterschiede deutlich.</li></ul>
+<h4>Problem: Claude befolgt die Anleitung nicht richtig</h4>
+<ul><li>Schreib klare, nummerierte Schritte statt Fließtext.</li><li>Füge ein konkretes Beispiel für das gewünschte Ergebnis hinzu.</li><li>Lagere starre Abläufe in Skripte aus.</li></ul>
+<div class="tipp"><b>Schneller Check:</b> Frag Claude „Welche Skills stehen dir zur Verfügung?“. Fehlt deiner, liegt es an Pfad, Dateiname oder Frontmatter.</div>`,
+merke: ["Meistens ist die description schuld: zu vage oder zu breit.", "Prüfe Dateiname (SKILL.md), Ordner und YAML-Frontmatter.", "Klare Schritte und Beispiele verbessern die Ausführung."],
+probier: "Formuliere die description deines Skills so um, dass sie konkrete Auslöser-Wörter enthält, und teste ihn mit drei unterschiedlichen Formulierungen."
+}
+],
+
+action: [
+{
+titel: "Lange Sessions steuern", min: 6,
+kurz: "Plan Mode, Compaction und Rewind halten auch lange Arbeitssitzungen auf Kurs.",
+inhalt: `
+<p>Je länger eine Session läuft, desto wichtiger wird es, sie aktiv zu steuern. Drei Werkzeuge helfen dabei:</p>
+<h4>1. Plan Mode für die Richtung</h4>
+<p>Bevor eine große Aufgabe startet, mit <kbd>Shift</kbd>+<kbd>Tab</kbd> in den Plan Mode wechseln. Einen guten Plan zu prüfen kostet eine Minute und spart oft eine Stunde Korrekturen.</p>
+<h4>2. Compaction für den Kontext</h4>
+<p>Wird der Kontext voll, fasst <code>/compact</code> zusammen. Mit einer Anweisung steuerst du, was erhalten bleibt:</p>
+<pre><code>/compact Behalte den Plan, offene TODOs und die Testergebnisse</code></pre>
+<h4>3. Rewind für Fehltritte</h4>
+<p>Claude legt automatisch <b>Checkpoints</b> an. Mit <kbd>Esc</kbd> <kbd>Esc</kbd> (bei leerer Eingabezeile) oder <code>/rewind</code> springst du zurück und wählst, ob du den <b>Code</b>, das <b>Gespräch</b> oder beides zurücksetzen willst.</p>
+<div class="warn"><b>Achtung:</b> Checkpoints erfassen Dateiänderungen, die Claude mit seinen Edit-Tools gemacht hat. Was nur per Bash-Befehl passiert ist (gelöschte Dateien, Datenbank-Änderungen, Deployments), wird nicht zurückgedreht. Dafür brauchst du Git.</div>
+<h4>Eng begleiten oder laufen lassen?</h4>
+<div class="vergleich">
+<div><b>Eng begleiten</b><p>Unklare Anforderungen, neue Codebasis, heikle Bereiche. Du prüfst jeden Schritt.</p></div>
+<div><b>Autonom laufen lassen</b><p>Klares Ziel und überprüfbares Ergebnis (z. B. „alle Tests grün“). Claude arbeitet selbstständig, bis das Ziel erreicht ist.</p></div>
+</div>`,
+merke: ["Erst planen, dann loslegen.", "/compact mit Anweisung, was erhalten bleiben soll.", "Rewind setzt Code und Gespräch zurück, aber keine Bash-Effekte."],
+probier: "Lass Claude eine Änderung machen, drück Esc Esc und setz nur den Code zurück. Das Gespräch bleibt dabei erhalten."
+},
+{
+titel: "Eine CLAUDE.md, die befolgt wird", min: 5,
+kurz: "Weniger ist mehr: Eine schlanke, präzise CLAUDE.md wirkt besser als eine lange.",
+inhalt: `
+<p>Viele CLAUDE.md-Dateien werden mit der Zeit immer länger, und Claude befolgt sie dann immer schlechter. Jede Zeile kostet Kontext und konkurriert um Aufmerksamkeit.</p>
+<h4>So bleibt sie wirksam</h4>
+<ul>
+<li><b>Nur das, was Claude nicht selbst herausfindet.</b> Dass es ein React-Projekt ist, sieht Claude selbst. Dass Tests mit <code>pnpm test:unit</code> laufen, vielleicht nicht.</li>
+<li><b>Konkret statt allgemein:</b> statt „Schreibe sauberen Code“ besser „Funktionen max. 40 Zeilen, keine default exports“.</li>
+<li><b>Wiederkehrende Abläufe auslagern:</b> „So machen wir ein Release“ gehört in einen Skill, nicht in die CLAUDE.md.</li>
+<li><b>Muss-Regeln als Hook:</b> Was nie vergessen werden darf, erzwingt ein Hook zuverlässiger als ein Satz in der CLAUDE.md.</li>
+<li><b>Regelmäßig ausmisten:</b> Was nicht mehr stimmt, sofort löschen.</li>
+</ul>
+<h4>Andere Dateien einbinden</h4>
+<pre><code>Siehe @docs/architektur.md für den Systemaufbau.</code></pre>
+<p>Mit <code>@pfad</code> verweist du auf weitere Dateien, statt alles in die CLAUDE.md zu kopieren.</p>`,
+merke: ["Schlank und konkret: nur das, was Claude nicht selbst sieht.", "Abläufe gehören in Skills, Muss-Regeln in Hooks.", "Regelmäßig ausmisten."],
+probier: "Geh deine CLAUDE.md durch und streiche alles, was Claude auch selbst aus dem Code ablesen könnte."
+},
+{
+titel: "Permission Modes", min: 5,
+kurz: "Wie viel darf Claude ohne Nachfrage? Die Modi und Regeln bestimmen das.",
+inhalt: `
+<h4>Die Modi</h4>
+<table class="tbl">
+<tr><td><b>Standard</b> (Manual)</td><td>Fragt vor Dateiänderungen und Befehlen</td></tr>
+<tr><td><b>Accept Edits</b></td><td>Dateiänderungen ohne Nachfrage, Befehle weiterhin mit Nachfrage</td></tr>
+<tr><td><b>Plan Mode</b></td><td>Nur lesen und planen, keine Änderungen</td></tr>
+<tr><td><b>Auto</b></td><td>Claude arbeitet ohne Rückfragen, Sicherheitsprüfungen im Hintergrund stoppen riskante Aktionen. In neueren Versionen der Startmodus, sofern verfügbar.</td></tr>
+<tr><td><b>Bypass</b></td><td><code>--dangerously-skip-permissions</code> beim Start: keinerlei Prüfungen mehr. Nur in isolierten Umgebungen wie Containern nutzen!</td></tr></table>
+<p>Mit <kbd>Shift</kbd>+<kbd>Tab</kbd> wechselst du während der Session zwischen den Modi.</p>
+<h4>Feste Regeln in den Einstellungen</h4>
+<p>In <code>.claude/settings.json</code> legst du fest, was immer erlaubt oder verboten ist:</p>
+<pre><code>{
+  "permissions": {
+    "allow": ["Bash(npm run test *)", "Bash(git status)"],
+    "deny":  ["Read(./.env)", "Bash(rm -rf *)"]
+  }
+}</code></pre>
+<p>Der <code>*</code> steht für beliebige weitere Argumente. Mit <code>/permissions</code> siehst und bearbeitest du die Regeln in der Session.</p>
+<div class="tipp"><b>Faustregel:</b> Sichere, häufige Befehle (Tests, Linter, git status) erlauben, damit du nicht ständig klicken musst. Gefährliches (Secrets lesen, Löschen, Deployen) verbieten oder immer nachfragen lassen.</div>`,
+merke: ["Shift+Tab wechselt den Modus.", "allow/deny-Regeln in .claude/settings.json.", "Bypass nur in isolierten Umgebungen."],
+probier: "Erlaube deinen Test-Befehl dauerhaft über /permissions und schau, wie viel flüssiger die Arbeit läuft."
+},
+{
+titel: "Hooks in der Praxis", min: 7,
+kurz: "Formatieren, schützen, Tests erzwingen: Hooks machen Regeln verbindlich.",
+inhalt: `
+<p>Ein Hook ist ein Shell-Befehl, der bei einem Ereignis läuft. Er bekommt Infos als JSON (z. B. welche Datei bearbeitet wird) und kann über seinen <b>Exit-Code</b> reagieren:</p>
+<table class="tbl"><tr><td><code>exit 0</code></td><td>Alles okay, weiter</td></tr><tr><td><code>exit 2</code></td><td>Blockieren: Die Fehlermeldung (stderr) geht an Claude, das darauf reagiert</td></tr></table>
+<h4>Beispiel 1: Nach jeder Änderung formatieren</h4>
+<pre><code>{
+  "hooks": {
+    "PostToolUse": [{
+      "matcher": "Edit|Write",
+      "hooks": [{
+        "type": "command",
+        "command": "jq -r '.tool_input.file_path' | xargs npx prettier --write"
+      }]
+    }]
+  }
+}</code></pre>
+<h4>Beispiel 2: .env-Dateien schützen</h4>
+<pre><code>#!/bin/bash
+# .claude/hooks/schuetze-env.sh  (als PreToolUse-Hook für Edit|Write)
+DATEI=$(jq -r '.tool_input.file_path')
+if [[ "$DATEI" == *.env* ]]; then
+  echo "Änderungen an .env-Dateien sind nicht erlaubt." >&2
+  exit 2
+fi</code></pre>
+<h4>Beispiel 3: Erst fertig, wenn Tests grün sind</h4>
+<p>Ein <code>Stop</code>-Hook läuft, wenn Claude aufhören will. Schlagen die Tests fehl, gibt der Hook <code>exit 2</code> zurück, und Claude arbeitet weiter, bis alles grün ist.</p>
+<div class="warn"><b>Endlosschleifen vermeiden:</b> Der Stop-Hook bekommt das Feld <code>stop_hook_active</code>. Ist es <code>true</code>, läuft Claude schon wegen des Hooks weiter. Prüf das, damit der Hook nicht ewig blockiert.</div>
+<p>Eingetragen werden Hooks in <code>.claude/settings.json</code> (fürs Team) oder <code>.claude/settings.local.json</code> (nur für dich). Mit <code>/hooks</code> prüfst du, welche Hooks aktiv sind.</p>`,
+merke: ["exit 2 blockiert und schickt die Meldung an Claude.", "PostToolUse zum Formatieren, PreToolUse zum Schützen, Stop zum Erzwingen von Tests.", "Bei Stop-Hooks stop_hook_active beachten."],
+probier: "Richte den Prettier-Hook ein, lass Claude absichtlich unformatierten Code schreiben und schau, was passiert."
+},
+{
+titel: "Geplante Aufgaben & Headless Mode", min: 5,
+kurz: "Claude ohne Chat-Fenster: in Skripten, Pipelines und nach Zeitplan.",
+inhalt: `
+<h4>Headless Mode</h4>
+<p>Mit <code>-p</code> läuft Claude ohne interaktive Oberfläche: Prompt rein, Ergebnis raus. Ideal für Skripte und CI.</p>
+<pre><code># Einfache Frage
+claude -p "Fasse die Änderungen der letzten 5 Commits zusammen"
+
+# Eingabe per Pipe
+git diff | claude -p "Schreibe eine Commit-Message dafür"
+
+# Maschinenlesbar und mit eingeschränkten Tools
+claude -p "Finde ungenutzte Funktionen" \\
+  --output-format json \\
+  --allowedTools "Read,Grep,Glob"</code></pre>
+<div class="tipp"><b>Sicherheit:</b> Da niemand Nachfragen beantworten kann, gibst du mit <code>--allowedTools</code> gezielt frei, was Claude darf. So wenig wie möglich, so viel wie nötig.</div>
+<h4>Geplante Aufgaben: Claude nach Zeitplan</h4>
+<p>Mit <code>/schedule</code> richtest du <b>geplante Aufgaben</b> ein (früher „Routines“ genannt): Agenten, die regelmäßig in der Cloud laufen, z. B.</p>
+<ul><li>jeden Morgen offene Issues sortieren,</li><li>jeden Freitag Abhängigkeiten auf Updates prüfen,</li><li>nachts fehlgeschlagene Tests analysieren.</li></ul>
+<p>Für Wiederholungen innerhalb einer laufenden Session gibt es <code>/loop</code>, z. B. „prüfe alle 5 Minuten den Build“.</p>`,
+merke: ["claude -p = headless, ideal für Skripte und CI.", "--allowedTools begrenzt, was Claude darf.", "/schedule für geplante Aufgaben in der Cloud."],
+probier: "Führe git log --oneline -10 | claude -p \"Was wurde zuletzt gemacht?\" in einem Projekt aus."
+},
+{
+titel: "GitHub Actions & Code Review", min: 5,
+kurz: "Claude im Team-Workflow: auf @claude reagieren und Pull Requests automatisch reviewen.",
+inhalt: `
+<h4>Einrichten</h4>
+<p>Am schnellsten geht es direkt aus Claude Code heraus:</p>
+<pre><code>/install-github-app</code></pre>
+<p>Der Assistent installiert die GitHub-App, hinterlegt den API-Key als Secret und legt einen Workflow an. Dahinter steckt die Action <code>anthropics/claude-code-action</code>.</p>
+<h4>Was dann möglich ist</h4>
+<ul>
+<li><b>@claude in Issues und PRs:</b> „@claude behebe diesen Bug“ → Claude erstellt einen Branch mit Fix und öffnet einen PR.</li>
+<li><b>Automatisches Review:</b> Bei jedem neuen Pull Request kommentiert Claude Bugs, Risiken und Verbesserungen.</li>
+<li><b>Fragen zum Code:</b> „@claude wie hängt dieses Modul mit der API zusammen?“</li>
+</ul>
+<h4>Die CLAUDE.md gilt auch hier</h4>
+<p>Claude in GitHub Actions liest dieselbe CLAUDE.md wie lokal. Review-Regeln wie „Achte besonders auf fehlende Tests“ wirken also auch dort.</p>
+<div class="tipp"><b>Mensch bleibt im Loop:</b> Claudes PRs werden wie jeder andere PR reviewt und gemerged, nicht automatisch.</div>`,
+merke: ["/install-github-app richtet alles ein.", "@claude in Issues/PRs startet Claude in GitHub.", "Die CLAUDE.md steuert auch dort das Verhalten."],
+probier: "Richte die GitHub-App in einem Test-Repo ein und schreib in einem Issue „@claude“ mit einer kleinen Aufgabe."
+},
+{
+titel: "Unbeaufsichtigten Läufen vertrauen", min: 5,
+kurz: "Wie du sicherstellst, dass Claudes Arbeit stimmt, auch wenn du nicht zugesehen hast.",
+inhalt: `
+<p>Je selbstständiger Claude arbeitet, desto wichtiger wird die Frage: <b>Woher weißt du, dass das Ergebnis stimmt?</b> Die Antwort ist nicht „blind vertrauen“, sondern „überprüfbar machen“.</p>
+<h4>Fünf Bausteine</h4>
+<ol class="schritte">
+<li><b>Klares Ziel:</b> „Fertig heißt: alle Tests grün, Linter ohne Fehler, Build läuft.“</li>
+<li><b>Automatische Prüfung:</b> Ein Stop-Hook lässt Claude erst aufhören, wenn die Tests bestehen.</li>
+<li><b>Beweise verlangen:</b> „Zeig mir am Ende die Testausgabe“ statt „Ich habe es getestet“.</li>
+<li><b>Begrenzte Rechte:</b> Nur die Tools freigeben, die nötig sind. Am besten auf einem eigenen Branch oder in einem Worktree arbeiten.</li>
+<li><b>Ergebnis prüfen:</b> Den Diff durchsehen, eventuell per Review-Subagent mit frischem Blick.</li>
+</ol>
+<div class="warn"><b>Typische Fallen:</b> Tests, die angepasst werden, damit sie grün sind, statt den Code zu fixen. Ignorierte Fehler. „TODO“ statt Implementierung. Darauf solltest du beim Review besonders achten. Am besten schreibst du in die Anweisung, dass Tests nicht verändert werden dürfen.</div>`,
+merke: ["Überprüfbar machen statt blind vertrauen.", "Stop-Hook + Tests = automatisches Qualitäts-Gate.", "Den Diff immer selbst ansehen, vor allem bei geänderten Tests."],
+probier: "Gib Claude eine Aufgabe mit klarer Definition von „fertig“ und lass es am Ende die Testausgabe als Beweis zeigen."
+},
+{
+titel: "Plugins: dein Setup fürs Team", min: 5,
+kurz: "Skills, Subagents, Hooks und MCP-Server als ein Paket, mit einem Befehl installiert.",
+inhalt: `
+<p>Du hast dir ein gutes Setup gebaut: ein paar Skills, einen Review-Subagent, Hooks und MCP-Server. Ein <b>Plugin</b> bündelt das alles, damit dein Team es nicht mühsam nachbauen muss.</p>
+<h4>Aufbau</h4>
+<pre><code>team-setup/
+├── .claude-plugin/
+│   └── plugin.json      ← Name, Version, Beschreibung
+├── skills/
+│   └── release-notes/SKILL.md
+├── agents/
+│   └── code-reviewer.md
+├── hooks/
+│   └── hooks.json
+└── .mcp.json            ← MCP-Server</code></pre>
+<h4>Verteilen über einen Marketplace</h4>
+<p>Ein Marketplace ist ein Git-Repo, das Plugins auflistet. Das Team fügt ihn einmal hinzu:</p>
+<pre><code>/plugin marketplace add meine-firma/claude-plugins
+/plugin install team-setup@meine-firma</code></pre>
+<p>Mit <code>/plugin</code> siehst du alle installierten Plugins und kannst sie aktivieren, deaktivieren oder entfernen.</p>
+<div class="tipp"><b>Wann Plugin, wann Repo?</b> Gilt etwas nur für ein Projekt, reicht der <code>.claude/</code>-Ordner im Repo. Soll es in vielen Projekten gelten, ist ein Plugin besser.</div>`,
+merke: ["Ein Plugin bündelt Skills, Subagents, Hooks und MCP.", "Verteilung über einen Marketplace (Git-Repo).", "/plugin zum Verwalten."],
+probier: "Schau mit /plugin, welche Marketplaces und Plugins bereits verfügbar sind."
+}
+]
+};
+
+const GLOSSAR = [
+  ["Agent", "Eine KI, die nicht nur antwortet, sondern selbstständig handelt: Dateien lesen, Code ändern, Befehle ausführen."],
+  ["Agentischer Loop", "Der Kreislauf aus Kontext sammeln, Handeln und Prüfen, bis eine Aufgabe erledigt ist."],
+  ["Kontextfenster", "Claudes Arbeitsgedächtnis in einer Session. Es ist begrenzt."],
+  ["Token", "Die Einheit, in der Text gemessen wird. Ungefähr ein Wortteil."],
+  ["CLAUDE.md", "Datei mit Projekt-Anweisungen, die in jeder Session automatisch geladen wird."],
+  ["Plan Mode", "Modus, in dem Claude nur liest und plant, ohne etwas zu ändern. Wechsel mit Shift+Tab."],
+  ["Auto Mode", "Modus, in dem Claude ohne Rückfragen arbeitet und Sicherheitsprüfungen riskante Aktionen stoppen."],
+  ["Compaction", "Zusammenfassen des bisherigen Verlaufs, um Kontext freizumachen (/compact)."],
+  ["Checkpoint / Rewind", "Automatische Zwischenstände, zu denen du mit Esc Esc zurückspringen kannst."],
+  ["Skill", "Ordner mit SKILL.md: Know-how für bestimmte Aufgaben, das bei Bedarf geladen wird."],
+  ["Progressive Disclosure", "Prinzip, Informationen erst dann zu laden, wenn sie gebraucht werden."],
+  ["Subagent", "Helfer mit eigenem Kontextfenster für abgeschlossene Teilaufgaben."],
+  ["MCP", "Model Context Protocol: Standard zum Anbinden externer Tools und Datenquellen."],
+  ["Hook", "Befehl, der automatisch bei einem Ereignis läuft. Wird garantiert ausgeführt."],
+  ["Headless Mode", "Claude ohne Oberfläche ausführen, mit claude -p, z. B. in Skripten."],
+  ["Geplante Aufgabe", "Ein Agent, der nach Zeitplan in der Cloud läuft (/schedule, früher „Routine“)."],
+  ["Plugin", "Paket aus Skills, Subagents, Hooks und MCP-Servern zum Teilen."],
+  ["Permission Mode", "Legt fest, was Claude ohne Nachfrage darf."]
+];
+
+</script>
+<script>
+// ================= Speicher (sicher, falls localStorage blockiert ist) =================
+const speicher={lies(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  schreib(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+
+// ================= Hell/Dunkel =================
+const root=document.documentElement;
+let thema=speicher.lies('lh-thema',null);
+if(thema)root.dataset.theme=thema;
+$('thema').onclick=()=>{const dunkel=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  thema=dunkel?'light':'dark';root.dataset.theme=thema;speicher.schreib('lh-thema',thema)};
+
+// ================= Fortschritt =================
+let gelesen=speicher.lies('lh-gelesen',{});
+let zuletzt=speicher.lies('lh-zuletzt',null);
+const schluessel=(id,i)=>id+'-'+i;
+const anzahlGelesen=id=>LEKTIONEN[id].filter((_,i)=>gelesen[schluessel(id,i)]).length;
+const gesamtLektionen=KURSE.reduce((s,k)=>s+LEKTIONEN[k.id].length,0);
+function erstUngelesen(id){const i=LEKTIONEN[id].findIndex((_,i)=>!gelesen[schluessel(id,i)]);return i<0?0:i}
+function fortBalken(k){const n=anzahlGelesen(k.id),t=LEKTIONEN[k.id].length;return `<div class="fort"><div class="t"><div style="width:${n/t*100}%;background:${k.farbe}"></div></div>${n}/${t} gelesen</div>`}
+function naechsteLektion(){ // nächste ungelesene Lektion in Kursreihenfolge
+  for(const k of KURSE){const i=LEKTIONEN[k.id].findIndex((_,i)=>!gelesen[schluessel(k.id,i)]);if(i>=0)return{k,i}}return null}
+
+// ================= Routing =================
+function route(){
+  const teile=location.hash.slice(1).split('/');
+  let ziel='v-uebersicht';
+  if(teile[0]==='quiz')ziel='v-quiz';
+  else if(teile[0]==='lernen'&&teile[1]&&LEKTIONEN[teile[1]])ziel='v-lektion';
+  if(ziel==='v-lektion'){const max=LEKTIONEN[teile[1]].length-1;lektion(teile[1],Math.max(0,Math.min(parseInt(teile[2])||0,max)))}
+  if(ziel==='v-uebersicht')uebersicht();
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===ziel));
+  $('l-lernen').classList.toggle('on',ziel!=='v-quiz');
+  $('l-quiz').classList.toggle('on',ziel==='v-quiz');
+  $('l-lernen').setAttribute('aria-current',ziel!=='v-quiz'?'page':'false');
+  $('l-quiz').setAttribute('aria-current',ziel==='v-quiz'?'page':'false');
+  document.title=ziel==='v-quiz'?'Quiz · Claude Lernhub':ziel==='v-lektion'?LEKTIONEN[teile[1]][Math.max(0,Math.min(parseInt(teile[2])||0,LEKTIONEN[teile[1]].length-1))].titel+' · Claude Lernhub':'Claude Lernhub';
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+// ================= Übersicht =================
+function uebersicht(){
+  const g=Object.keys(gelesen).filter(k=>gelesen[k]).length,nx=naechsteLektion();
+  let knopf;
+  if(zuletzt&&LEKTIONEN[zuletzt.id]&&LEKTIONEN[zuletzt.id][zuletzt.i]&&g>0&&nx){const z=nx;knopf=`<a class="btn akzent" href="#lernen/${z.k.id}/${z.i}">Weiterlernen: ${LEKTIONEN[z.k.id][z.i].titel} →</a>`}
+  else if(!nx)knopf=`<a class="btn akzent" href="#quiz">Alles gelesen 🎉 Zum Quiz →</a>`;
+  else knopf=`<a class="btn akzent" href="#lernen/cc101/0">Mit Lektion 1 starten →</a>`;
+  $('gesamt').innerHTML=`<div class="meta" style="margin-bottom:6px">Dein Fortschritt</div><div class="zahl">${g} <small>von ${gesamtLektionen} Lektionen</small></div>
+    <div class="t">${KURSE.map(k=>`<div style="width:${anzahlGelesen(k.id)/gesamtLektionen*100}%;background:${k.farbe}"></div>`).join('')}</div>${knopf}
+    ${g?'<button class="reset" onclick="zuruecksetzen()">Fortschritt zurücksetzen</button>':''}`;
+  $('cards').innerHTML=KURSE.map((k,n)=>{const gk=anzahlGelesen(k.id),t=LEKTIONEN[k.id].length,min=LEKTIONEN[k.id].reduce((s,l)=>s+l.min,0);
+    return `<div class="card"><div class="bar" style="background:${k.farbe}"></div><div class="meta" style="margin:0">Kurs ${n+1} · ${k.level}</div><h3>${k.titel}</h3><div class="meta">${t} Lektionen · ca. ${min} Min. Lesezeit</div><p>${k.kurz}</p>${fortBalken(k)}<div><a class="btn" href="#lernen/${k.id}/${erstUngelesen(k.id)}">${gk===0?'Kurs starten':gk===t?'Nochmal ansehen':'Weiterlernen'} →</a></div></div>`}).join('');
+}
+function zuruecksetzen(){if(!confirm('Gelesen-Markierungen aller Lektionen zurücksetzen?'))return;gelesen={};zuletzt=null;speicher.schreib('lh-gelesen',gelesen);speicher.schreib('lh-zuletzt',null);uebersicht()}
+$('cheat').innerHTML=BEFEHLE.map(b=>`<div><code>${b.befehl}</code><p>${b.text}</p></div>`).join('');
+$('glossar').innerHTML=GLOSSAR.map(([w,e])=>`<details><summary>${w}</summary><p>${e}</p></details>`).join('');
+
+// ================= Suche =================
+const nurText=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ')};
+const suchIndex=[];KURSE.forEach(k=>LEKTIONEN[k.id].forEach((l,i)=>suchIndex.push({k,i,l,text:nurText(l.inhalt+' '+l.merke.join(' '))})));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ausschnitt(text,q){const p=text.toLowerCase().indexOf(q);if(p<0)return'';const a=Math.max(0,p-50),s=text.slice(a,p+q.length+70);
+  const r=esc(s),qi=r.toLowerCase().indexOf(esc(q).toLowerCase());return (a?'… ':'')+(qi<0?r:r.slice(0,qi)+'<mark>'+r.slice(qi,qi+esc(q).length)+'</mark>'+r.slice(qi+esc(q).length))+' …'}
+$('such').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),t=$('treffer');
+  if(q.length<2){t.innerHTML='';return}
+  const r=suchIndex.map(x=>{const imTitel=x.l.titel.toLowerCase().includes(q),imKurz=x.l.kurz.toLowerCase().includes(q),imText=x.text.toLowerCase().includes(q);
+    return{...x,punkte:imTitel?3:imKurz?2:imText?1:0}}).filter(x=>x.punkte).sort((a,b)=>b.punkte-a.punkte).slice(0,6);
+  t.innerHTML=r.length?r.map(x=>`<a class="treffer" href="#lernen/${x.k.id}/${x.i}"><b>${x.l.titel}</b><br><small>${x.k.titel} · Lektion ${x.i+1}</small><br><small>${x.punkte===1?ausschnitt(x.text,q):esc(x.l.kurz)}</small></a>`).join(''):'<p class="sub" style="margin:8px 4px">Keine Lektion gefunden.</p>'});
+
+// ================= Lektion =================
+let aktuell=null;
+function lektion(id,i){
+  aktuell={id,i};zuletzt={id,i};speicher.schreib('lh-zuletzt',zuletzt);
+  const k=KURSE.find(x=>x.id===id),L=LEKTIONEN[id],l=L[i],letzte=i===L.length-1,schmal=matchMedia('(max-width:900px)').matches;
+  $('v-lektion').innerHTML=`
+  <nav class="krumen" aria-label="Brotkrumen"><a href="#lernen">Lernbereich</a> › ${k.titel} › Lektion ${i+1}</nav>
+  <div class="lesen">
+    <details class="liste" ${schmal?'':'open'} id="liste"><summary><div><h4>${k.titel}</h4><div class="meta" style="margin:0">Lektion ${i+1} von ${L.length}</div></div></summary>
+      ${fortBalken(k)}
+      ${L.map((x,n)=>`<a href="#lernen/${id}/${n}" class="${n===i?'on':''} ${gelesen[schluessel(id,n)]?'ok':''}" ${n===i?'aria-current="page"':''}><i>${gelesen[schluessel(id,n)]?'✓':n+1}</i><span>${x.titel}</span></a>`).join('')}
+      <div class="andere">Andere Kurse${KURSE.filter(x=>x.id!==id).map(x=>`<a href="#lernen/${x.id}/${erstUngelesen(x.id)}">${x.titel} →</a>`).join('')}</div>
+    </details>
+    <article><div class="lesebreite">
+      <div class="kopf"><span style="color:${k.farbe};font-weight:700">${k.titel}</span><span>Lektion ${i+1} von ${L.length}</span><span>⏱ ${l.min} Min.</span>${gelesen[schluessel(id,i)]?'<span style="color:var(--ok)">✓ gelesen</span>':''}</div>
+      <h1>${l.titel}</h1>
+      <p class="intro">${l.kurz}</p>
+      ${l.inhalt}
+      <div class="merke"><h5>📌 Das Wichtigste</h5><ul>${l.merke.map(m=>`<li>${m}</li>`).join('')}</ul></div>
+      <div class="probier"><h5>🛠 Probier's aus</h5><p>${l.probier}</p></div>
+      <div class="unten" id="unten">
+        ${i>0?`<a class="btn ghost" href="#lernen/${id}/${i-1}">← Zurück</a>`:`<a class="btn ghost" href="#lernen">← Übersicht</a>`}
+        <button class="btn" onclick="fertig('${id}',${i})">${letzte?'✓ Gelesen, Kurs abschließen':'✓ Gelesen, weiter →'}</button>
+      </div>
+      ${!letzte?`<p class="meta" style="text-align:right;margin:10px 0 0">Als Nächstes: ${L[i+1].titel}</p>`:''}
+      <p class="hinweis-tasten">Tipp: Mit den Pfeiltasten <kbd>←</kbd> <kbd>→</kbd> blätterst du durch die Lektionen.</p>
+    </div></article>
+  </div>`;
+  // Tabellen scrollbar machen, Kopier-Buttons an Codeblöcke
+  document.querySelectorAll('article .tbl').forEach(t=>{const w=document.createElement('div');w.className='tbl-wrap';t.parentNode.insertBefore(w,t);w.appendChild(t)});
+  document.querySelectorAll('article pre').forEach(p=>{const b=document.createElement('button');b.className='kopier';b.type='button';b.textContent='Kopieren';
+    b.onclick=()=>kopieren(p.querySelector('code').innerText,()=>{b.textContent='Kopiert ✓';setTimeout(()=>b.textContent='Kopieren',1500)});p.appendChild(b)});
+}
+function kopieren(text,ok){const fb=()=>{const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok,fb);else fb()}
+function fertig(id,i){gelesen[schluessel(id,i)]=true;speicher.schreib('lh-gelesen',gelesen);
+  if(i<LEKTIONEN[id].length-1){location.hash=`lernen/${id}/${i+1}`;return}
+  const k=KURSE.find(x=>x.id===id),n=KURSE.findIndex(x=>x.id===id),nk=KURSE[n+1];
+  lektion(id,i); // Liste & Status aktualisieren
+  $('unten').innerHTML=`<div class="fertig-box"><p style="font-size:34px;margin:0">🎉</p><h3 style="margin:6px 0">„${k.titel}“ abgeschlossen!</h3><p style="color:var(--muted);margin:0 0 16px">Teste jetzt, was hängen geblieben ist${nk?', oder mach direkt mit dem nächsten Kurs weiter':''}.</p>
+    <div class="knopfreihe" style="justify-content:center"><a class="btn akzent" href="#quiz" onclick="quizStarten('${id}')">Quiz zu diesem Kurs</a>${nk?`<a class="btn ghost" href="#lernen/${nk.id}/${erstUngelesen(nk.id)}">Weiter mit ${nk.titel} →</a>`:`<a class="btn ghost" href="#lernen">Zur Übersicht</a>`}</div></div>`;
+  $('unten').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ================= Quiz =================
+let fragen=[],qi=0,ergebnisse=[],auswahl='alle',beantwortet=false,naechsterStart=null;
+let bestwerte=speicher.lies('lh-bestwerte',{});
+function quizStarten(w){naechsterStart=w} // wird nach dem Wechsel in den Quizbereich ausgeführt
+function startseite(){beantwortet=true;
+  const bw=w=>bestwerte[w]?`<br><small>Bestwert: ${bestwerte[w].r}/${bestwerte[w].n}</small>`:'';
+  $('q').innerHTML=`<h3 style="margin-top:0">Welches Quiz möchtest du machen?</h3><div class="wahl">
+    <button onclick="start('alle')"><span><b>Alle Kurse</b><br><small>Gemischte Fragen aus allen drei Kursen</small></span><span class="rechts"><small>${QUIZ.length} Fragen</small>${bw('alle')}</span></button>
+    ${KURSE.map(k=>`<button onclick="start('${k.id}')"><span><b>${k.titel}</b><br><small>${k.level}</small></span><span class="rechts"><small>${QUIZ.filter(f=>f.kurs===k.id).length} Fragen</small>${bw(k.id)}</span></button>`).join('')}</div>
+    <p class="meta" style="margin:12px 0 0">Tipp: Antworte mit den Tasten <kbd>1</kbd>–<kbd>4</kbd>, weiter geht's mit <kbd>Enter</kbd>.</p>`}
+function vorbereiten(f){ // Antworten mischen, richtige Antwort mitführen
+  const a=mischen(f.antworten.map((t,n)=>({t,ok:n===f.richtig})));return{...f,opts:a}}
+function start(w,liste){auswahl=w;fragen=mischen(liste||(w==='alle'?QUIZ:QUIZ.filter(f=>f.kurs===w))).map(vorbereiten);qi=0;ergebnisse=[];frage()}
+function frage(){beantwortet=false;const f=fragen[qi];
+  $('q').innerHTML=`<div class="prog"><div style="width:${qi/fragen.length*100}%"></div></div><div class="qtag"><span>Frage ${qi+1} von ${fragen.length}</span><span>${kursName(f.kurs)}</span></div><h3>${f.frage}</h3>${f.opts.map((o,n)=>`<button class="opt" onclick="antwort(${n})"><b>${n+1}</b><span>${esc(o.t)}</span></button>`).join('')}<div id="after" aria-live="polite"></div>`}
+function antwort(n){if(beantwortet)return;beantwortet=true;const f=fragen[qi],ok=f.opts[n].ok;
+  document.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(f.opts[k].ok)o.classList.add('ok');else if(k===n)o.classList.add('bad')});
+  ergebnisse.push({f,ok});
+  const lk=LEKTIONEN[f.kurs][f.lektion];
+  $('after').innerHTML=`<div class="expl"><b>${ok?'✅ Richtig!':'❌ Leider falsch.'}</b> ${f.erklaerung}${!ok&&lk?`<br><a href="#lernen/${f.kurs}/${f.lektion}">📖 Nachlesen: ${lk.titel} →</a>`:''}</div><button class="btn" id="weiterBtn" onclick="weiter()">${qi+1<fragen.length?'Nächste Frage →':'Ergebnis anzeigen'}</button>`;
+  $('weiterBtn').focus({preventScroll:true})}
+function weiter(){qi++;if(qi<fragen.length)return frage();
+  beantwortet=true;
+  const r=ergebnisse.filter(e=>e.ok).length,n=fragen.length,q=r/n,falsch=ergebnisse.filter(e=>!e.ok).map(e=>QUIZ.find(x=>x.frage===e.f.frage));
+  let neuerBest=false;
+  if(auswahl!=='wiederholung'&&(!bestwerte[auswahl]||q>bestwerte[auswahl].r/bestwerte[auswahl].n)){bestwerte[auswahl]={r,n};neuerBest=true;speicher.schreib('lh-bestwerte',bestwerte)}
+  const proKurs=KURSE.map(k=>{const a=ergebnisse.filter(e=>e.f.kurs===k.id);return a.length?`<div class="zeile"><a href="#lernen/${k.id}/0">${k.titel}</a><b>${a.filter(e=>e.ok).length}/${a.length}</b></div>`:''}).join('');
+  const nachlesen=[...new Map(ergebnisse.filter(e=>!e.ok).map(e=>[e.f.kurs+'/'+e.f.lektion,e.f])).values()];
+  window._falsch=falsch;
+  $('q').innerHTML=`<div class="prog"><div style="width:100%"></div></div><p class="qtag" style="display:block">Dein Ergebnis${neuerBest&&auswahl!=='wiederholung'?' · 🏆 Neuer Bestwert':''}</p><p class="score">${r}/${n}</p>
+    <p>${q===1?'Perfekt! Alles richtig. 🎉':q>=.8?'Stark! Du kennst dich gut aus.':q>=.5?'Solide Basis. Die Lektionen unten helfen dir bei den Lücken.':'Guter Anfang. Im Lernbereich findest du alles zum Nachlesen.'}</p>
+    ${proKurs}
+    ${nachlesen.length?`<h4 style="margin:24px 0 6px">📖 Zum Nachlesen</h4>${nachlesen.map(f=>`<div class="zeile"><a href="#lernen/${f.kurs}/${f.lektion}">${LEKTIONEN[f.kurs][f.lektion].titel}</a><small style="color:var(--muted)">${kursName(f.kurs)}</small></div>`).join('')}`:''}
+    <div class="knopfreihe">${falsch.length?`<button class="btn akzent" onclick="start('wiederholung',window._falsch)">${falsch.length} falsche ${falsch.length===1?'Frage':'Fragen'} wiederholen</button>`:''}<button class="btn" onclick="start(auswahl==='wiederholung'?'alle':auswahl)">Neuer Durchgang</button><button class="btn ghost" onclick="startseite()">Anderes Quiz</button></div>`;
+  $('q').scrollIntoView({behavior:'smooth',block:'start'})}
+
+// Wechsel in den Quizbereich mit Vorauswahl
+addEventListener('hashchange',()=>{if(location.hash==='#quiz'&&naechsterStart){const w=naechsterStart;naechsterStart=null;start(w)}});
+
+// ================= Tastatur =================
+document.addEventListener('keydown',e=>{
+  if((e.target.closest&&e.target.closest('input,textarea,select,summary'))||e.metaKey||e.ctrlKey||e.altKey)return;
+  if($('v-quiz').classList.contains('on')){
+    if(!beantwortet&&/^[1-4]$/.test(e.key)&&fragen[qi]&&+e.key<=fragen[qi].opts.length){antwort(+e.key-1);e.preventDefault()}
+    else if(e.key==='Enter'&&beantwortet&&$('weiterBtn')&&document.activeElement!==$('weiterBtn')){$('weiterBtn').click();e.preventDefault()}
+  } else if($('v-lektion').classList.contains('on')&&aktuell){
+    const L=LEKTIONEN[aktuell.id];
+    if(e.key==='ArrowRight'&&aktuell.i<L.length-1)location.hash=`lernen/${aktuell.id}/${aktuell.i+1}`;
+    if(e.key==='ArrowLeft'&&aktuell.i>0)location.hash=`lernen/${aktuell.id}/${aktuell.i-1}`;
+  }
+});
+
+startseite();
+route();
+</script>
+</body>
+</html>

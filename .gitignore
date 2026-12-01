@@ -1,0 +1,4 @@
+# Design-Entwürfe bleiben lokal
+entwuerfe/
+.DS_Store
+__pycache__/

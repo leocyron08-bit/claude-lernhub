@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Claude Lernhub</title>
+<meta name="description" content="Lerne Claude Code und Agent Skills: Lektionen zu drei Anthropic-Academy-Kursen und ein Quiz.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23d97757'/><path d='M16 7v18M7 16h18M10 10l12 12M22 10L10 22' stroke='white' stroke-width='2.6' stroke-linecap='round'/></svg>">
+<style>
+:root{
+  --bg:#faf9f5;--card:#fff;--text:#1f1e1d;--text2:#3d3c38;--muted:#6b6a65;--line:#e8e6dc;--soft:#f3f1ea;--chip:#efede4;
+  --accent:#d97757;--accent-text:#b85a3b;--ok:#2f7d4f;--ok-bg:#eef7f1;--bad:#b3402f;--bad-bg:#fbefec;
+  --tipp-bg:#eef4fb;--tipp:#6a9bcc;--warn-bg:#fdf3e7;--warn:#e0a03a;--code-bg:#f0eee6;--kbd-line:#dcd9cd;
+  --pre:#1f1e1d;--pre-text:#f0eee6;--header:rgba(250,249,245,.9);--shadow:0 1px 3px rgba(0,0,0,.08);--invert:#1f1e1d;--invert-text:#fff;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#191917;--card:#232321;--text:#ecebe4;--text2:#cfcdc4;--muted:#a19f96;--line:#373632;--soft:#2b2a27;--chip:#2b2a27;
+  --accent-text:#ee9a7c;--ok:#74c48f;--ok-bg:#1f3527;--bad:#f08a78;--bad-bg:#3d2420;
+  --tipp-bg:#1e2a36;--warn-bg:#36291a;--code-bg:#33322e;--kbd-line:#4a4944;
+  --pre:#0f0f0e;--header:rgba(25,25,23,.88);--shadow:0 1px 3px rgba(0,0,0,.4);--invert:#ecebe4;--invert-text:#191917;
+}}
+:root[data-theme="dark"]{
+  --bg:#191917;--card:#232321;--text:#ecebe4;--text2:#cfcdc4;--muted:#a19f96;--line:#373632;--soft:#2b2a27;--chip:#2b2a27;
+  --accent-text:#ee9a7c;--ok:#74c48f;--ok-bg:#1f3527;--bad:#f08a78;--bad-bg:#3d2420;
+  --tipp-bg:#1e2a36;--warn-bg:#36291a;--code-bg:#33322e;--kbd-line:#4a4944;
+  --pre:#0f0f0e;--header:rgba(25,25,23,.88);--shadow:0 1px 3px rgba(0,0,0,.4);--invert:#ecebe4;--invert-text:#191917;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+header{position:sticky;top:0;background:var(--header);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);z-index:10}
+.nav{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:12px 20px}
+.logo{font-weight:700;display:flex;align-items:center;gap:9px;text-decoration:none;font-size:16px}
+.logo span{width:24px;height:24px;border-radius:7px;background:var(--accent);display:grid;place-items:center;color:#fff;font-size:15px;line-height:1}
+.sp{flex:1}
+.switch{display:flex;background:var(--chip);border-radius:12px;padding:4px}
+.switch a{padding:8px 18px;border-radius:9px;text-decoration:none;color:var(--muted);font-weight:600;font-size:15px;white-space:nowrap}
+.switch a.on{background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+.icon-btn{width:40px;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;font-size:17px;display:grid;place-items:center}
+main{max-width:1180px;margin:auto;padding:0 20px 90px;min-height:70vh}
+.view{display:none}.view.on{display:block;animation:ein .25s ease}
+@keyframes ein{from{transform:translateY(6px)}to{transform:none}}
+.hero{padding:52px 0 28px}
+.eyebrow{font-size:13px;font-weight:700;color:var(--accent-text);text-transform:uppercase;letter-spacing:.08em}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.08;margin:8px 0 14px;letter-spacing:-.025em}
+.hero p{font-size:18px;color:var(--muted);max-width:660px;margin:0}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:32px;align-items:end}
+.gesamt{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.gesamt .zahl{font-size:34px;font-weight:700;line-height:1}
+.gesamt .zahl small{font-size:15px;color:var(--muted);font-weight:500}
+.gesamt .t{height:8px;background:var(--line);border-radius:4px;overflow:hidden;margin:12px 0 16px;display:flex}
+.gesamt .t div{height:100%;transition:width .4s}
+.gesamt .btn{width:100%;text-align:center}
+.gesamt .reset{background:none;border:0;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;margin-top:10px;padding:0;text-decoration:underline}
+.suche{margin-top:24px;max-width:580px;position:relative}
+.suche input{width:100%;padding:14px 16px 14px 46px;border:1px solid var(--line);border-radius:12px;font:inherit;font-size:16px;background:var(--card);color:var(--text)}
+.suche input::placeholder{color:var(--muted)}
+.suche input:focus{outline:2px solid var(--accent);border-color:transparent}
+.suche svg{position:absolute;left:16px;top:16px;color:var(--muted)}
+#treffer{margin-top:10px;max-width:580px}
+.treffer{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:8px;text-decoration:none}
+.treffer:hover{border-color:var(--text)}
+.treffer small{color:var(--muted)}
+.treffer mark{background:#f6d7c9;color:inherit;border-radius:3px;padding:0 2px}
+[data-theme="dark"] .treffer mark{background:#5a3a2c}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .treffer mark{background:#5a3a2c}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;display:flex;flex-direction:column}
+.card .bar{height:4px;width:40px;border-radius:2px;margin-bottom:16px}
+.card h3{margin:0 0 6px;font-size:21px;letter-spacing:-.01em}
+.meta{font-size:13px;color:var(--muted);margin-bottom:12px}
+.card p{margin:0 0 16px;color:var(--text2);flex:1}
+.fort{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--muted);margin-bottom:16px}
+.fort .t{flex:1;height:6px;background:var(--line);border-radius:3px;overflow:hidden}
+.fort .t div{height:100%;transition:width .3s}
+.btn{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--invert);background:var(--invert);color:var(--invert-text);padding:10px 16px;border-radius:10px;font-size:14.5px;cursor:pointer;text-decoration:none;font-family:inherit;font-weight:600;line-height:1.3}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--text)}
+.btn.akzent{background:var(--accent);border-color:var(--accent);color:#fff}
+h2{font-size:28px;margin:64px 0 6px;letter-spacing:-.015em}
+.sub{color:var(--muted);margin:0 0 22px}
+code,kbd{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;background:var(--code-bg);padding:1px 5px;border-radius:4px}
+kbd{border:1px solid var(--kbd-line);border-bottom-width:2px;background:var(--card)}
+.cheat{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr));gap:12px}
+.cheat div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.cheat code{font-size:14px;color:var(--accent-text);background:none;padding:0}
+.cheat p{margin:4px 0 0;color:var(--muted);font-size:14px}
+.glossar{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 22px;columns:2;column-gap:40px}
+.glossar details{border-top:1px solid var(--line);break-inside:avoid}
+.glossar summary{cursor:pointer;padding:13px 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.glossar summary::-webkit-details-marker{display:none}
+.glossar summary:after{content:"+";color:var(--muted);font-weight:400}
+.glossar details[open] summary:after{content:"–"}
+.glossar p{margin:0 0 14px;color:var(--muted)}
+.cta{margin-top:56px;background:var(--invert);color:var(--invert-text);border-radius:18px;padding:32px;display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.cta h3{margin:0;font-size:22px;flex:1;min-width:220px}
+/* Lektion */
+.krumen{padding:24px 0 18px;font-size:14px;color:var(--muted)}
+.krumen a{color:var(--muted)}
+.lesen{display:grid;grid-template-columns:290px minmax(0,1fr);gap:36px;align-items:start}
+.liste{position:sticky;top:84px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;max-height:calc(100vh - 104px);overflow:auto}
+.liste summary{list-style:none;cursor:default}
+.liste summary::-webkit-details-marker{display:none}
+.liste h4{margin:0 0 4px;font-size:16px}
+.liste .fort{margin:8px 0 10px}
+.liste a{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px;text-decoration:none;font-size:14.5px;line-height:1.35}
+.liste a:hover{background:var(--soft)}
+.liste a.on{background:var(--soft);font-weight:600}
+.liste a i{flex:none;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--line);display:grid;place-items:center;font-size:11px;font-style:normal;color:var(--muted)}
+.liste a.ok i{background:var(--ok);border-color:var(--ok);color:var(--card)}
+.andere{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+.andere a{font-size:13.5px;padding:6px 10px}
+article{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(22px,4.5vw,48px)}
+article .kopf{font-size:13px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+article h1{font-size:clamp(28px,4vw,40px);line-height:1.15;margin:8px 0 10px;letter-spacing:-.02em}
+article .intro{font-size:19px;color:var(--text2);margin:0 0 8px;padding-bottom:22px;border-bottom:1px solid var(--line)}
+article h4{font-size:19px;margin:32px 0 10px;letter-spacing:-.01em}
+article p,article li{font-size:16.5px}
+article ul,article ol{padding-left:22px}
+article li{margin:6px 0}
+.lesebreite{max-width:760px}
+pre{position:relative;background:var(--pre);color:var(--pre-text);border-radius:12px;padding:16px 18px;overflow:auto;font-size:13.5px;line-height:1.55;margin:14px 0}
+pre code{background:none;padding:0;color:inherit;font-size:inherit}
+.kopier{position:absolute;top:8px;right:8px;background:#3a3936;color:#e8e6dc;border:0;border-radius:7px;padding:4px 9px;font-size:12px;cursor:pointer;font-family:inherit;opacity:.85}
+.kopier:hover{opacity:1;background:#4a4945}
+.tbl-wrap{overflow-x:auto}
+.tbl{width:100%;border-collapse:collapse;margin:12px 0;font-size:15.5px}
+.tbl td,.tbl th{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{font-size:12.5px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tbl td:first-child{white-space:nowrap}
+.tbl td:first-child code,.tbl td:first-child kbd{white-space:nowrap}
+.tbl.gross td:first-child{white-space:normal}
+.vergleich{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.vergleich>div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.vergleich ul{margin:8px 0 0;padding-left:18px}.vergleich p{margin:6px 0 0}
+.vergleich .schlecht{background:var(--bad-bg)}.vergleich .gut{background:var(--ok-bg)}
+.loop{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:16px 0;font-weight:600}
+.loop span{background:var(--soft);border:1px solid var(--line);padding:10px 14px;border-radius:10px}
+.loop i{font-style:normal;color:var(--accent);font-size:20px}
+.tipp,.warn{border-radius:12px;padding:14px 18px;margin:18px 0;font-size:15.5px}
+.tipp{background:var(--tipp-bg);border-left:4px solid var(--tipp)}
+.warn{background:var(--warn-bg);border-left:4px solid var(--warn)}
+.merke{margin-top:36px;background:var(--soft);border-radius:14px;padding:20px 24px}
+.merke h5,.probier h5{margin:0 0 8px;font-size:13px;text-transform:uppercase;letter-spacing:.07em}
+.merke ul{margin:0;padding-left:20px}
+.probier{margin-top:14px;border:2px dashed var(--accent);border-radius:14px;padding:18px 22px}
+.probier h5{color:var(--accent-text)}
+.probier p{margin:0}
+.unten{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:30px;padding-top:24px;border-top:1px solid var(--line)}
+.fertig-box{width:100%;background:var(--soft);border-radius:14px;padding:24px;text-align:center}
+.hinweis-tasten{font-size:12.5px;color:var(--muted);margin-top:14px;text-align:right}
+/* Quiz */
+.quiz{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,4vw,32px);max-width:740px;margin:0 auto}
+.wahl{display:grid;gap:10px;margin:18px 0 6px}
+.wahl button{display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font:inherit;color:var(--text)}
+.wahl button:hover{border-color:var(--text)}
+.wahl small{color:var(--muted)}
+.wahl .rechts{text-align:right;flex:none}
+.prog{height:6px;background:var(--line);border-radius:3px;overflow:hidden;margin-bottom:20px}
+.prog div{height:100%;background:var(--accent);transition:width .3s}
+.qtag{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.06em;display:flex;justify-content:space-between;gap:10px}
+.quiz h3{font-size:21px;margin:6px 0 18px;line-height:1.35}
+.opt{display:flex;gap:12px;align-items:flex-start;width:100%;text-align:left;padding:14px 16px;margin-bottom:10px;border:1px solid var(--line);border-radius:12px;background:var(--card);cursor:pointer;font-size:15.5px;font-family:inherit;color:var(--text)}
+.opt b{flex:none;width:24px;height:24px;border-radius:6px;background:var(--soft);display:grid;place-items:center;font-size:13px;color:var(--muted)}
+.opt:hover:not(:disabled){border-color:var(--text)}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--ok-bg)}.opt.bad{border-color:var(--bad);background:var(--bad-bg)}
+.expl{padding:14px 16px;border-radius:12px;background:var(--soft);margin:6px 0 18px;font-size:15.5px}
+.expl a{color:var(--accent-text);font-weight:600}
+.score{font-size:60px;font-weight:700;margin:0;line-height:1.1;letter-spacing:-.02em}
+.zeile{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line)}
+.zeile a{text-decoration:none}.zeile a:hover{text-decoration:underline}
+.knopfreihe{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
+footer{border-top:1px solid var(--line);color:var(--muted);font-size:13.5px}
+footer div{max-width:1180px;margin:auto;padding:26px 20px;display:flex;gap:10px 24px;flex-wrap:wrap;justify-content:space-between}
+footer a{color:var(--muted)}
+@media(max-width:900px){
+  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .lesen{grid-template-columns:minmax(0,1fr);gap:18px}
+  .liste{position:static;max-height:none}
+  .liste summary{cursor:pointer;display:flex;justify-content:space-between;align-items:center}
+  .liste summary:after{content:"Lektionen ▾";font-size:13px;color:var(--muted);flex:none}
+  .liste[open] summary:after{content:"schließen ▴"}
+  .glossar{columns:1}
+  .hinweis-tasten{display:none}
+}
+@media(max-width:600px){
+  .logo b{display:none}.switch a{padding:8px 11px;font-size:14px}.nav{gap:8px;padding:10px 16px}main{padding-left:16px;padding-right:16px}
+  article{border-radius:14px}pre{padding-top:40px}.cheat code{word-break:break-word}
+  .vergleich{grid-template-columns:1fr}
+  .tbl td:first-child{white-space:normal}
+  .unten .btn{width:100%;justify-content:center}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="nav">
+  <a class="logo" href="#lernen"><span>✳</span><b>Claude Lernhub</b></a><div class="sp"></div>
+  <nav class="switch" aria-label="Bereich"><a href="#lernen" id="l-lernen">📘 Lernen</a><a href="#quiz" id="l-quiz">🧠 Quiz</a></nav>
+  <button class="icon-btn" id="thema" title="Hell/Dunkel umschalten" aria-label="Hell/Dunkel umschalten">◐</button>
+</div></header>
+
+<main>
+  <noscript><p style="padding:40px 0">Bitte aktiviere JavaScript, um den Lernhub zu nutzen.</p></noscript>
+
+  <!-- ===== LERNBEREICH: Übersicht ===== -->
+  <section class="view" id="v-uebersicht">
+    <div class="hero hero-grid">
+      <div>
+        <div class="eyebrow">Lernbereich</div>
+        <h1>Lerne Claude Code, direkt hier.</h1>
+        <p>Die Themen der drei Anthropic-Academy-Kurse als Lektionen mit Erklärungen, Beispielen und Übungen. Dein Fortschritt wird automatisch gespeichert.</p>
+        <div class="suche">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          <input id="such" type="search" placeholder="Thema suchen, z. B. Hooks, CLAUDE.md, Plan Mode …" autocomplete="off" aria-label="Lektionen durchsuchen">
+        </div>
+        <div id="treffer" aria-live="polite"></div>
+      </div>
+      <div class="gesamt" id="gesamt"></div>
+    </div>
+    <div class="grid" id="cards"></div>
+    <h2>Spickzettel</h2><p class="sub">Die wichtigsten Befehle und Pfade auf einen Blick.</p>
+    <div class="cheat" id="cheat"></div>
+    <h2>Glossar</h2><p class="sub">Begriffe kurz erklärt. Zum Aufklappen anklicken.</p>
+    <div class="glossar" id="glossar"></div>
+    <div class="cta"><h3>Bereit? Teste dein Wissen im Quiz.</h3><a class="btn akzent" href="#quiz">Zum Quiz →</a></div>
+  </section>
+
+  <!-- ===== LERNBEREICH: Lektion ===== -->
+  <section class="view" id="v-lektion"></section>
+
+  <!-- ===== QUIZBEREICH ===== -->
+  <section class="view" id="v-quiz">
+    <div class="hero"><div class="eyebrow">Quizbereich</div><h1>Teste dein Wissen.</h1>
+      <p>Wähle alle Kurse oder nur einen einzelnen. Nach jeder Antwort bekommst du eine Erklärung und einen Link zur passenden Lektion.</p></div>
+    <div class="quiz" id="q"></div>
+  </section>
+</main>
+
+<footer><div>
+  <span>Claude Lernhub · Inoffizielle Lernhilfe, kein Angebot von Anthropic.</span>
+  <span>Originalkurse: <a href="https://anthropic.skilljar.com/" target="_blank" rel="noopener">Anthropic Academy ↗</a> · Details: <a href="https://code.claude.com/docs" target="_blank" rel="noopener">Claude Code Docs ↗</a></span>
+</div></footer>
+
+<script src="daten.js"></script>
+<script src="lektionen.js"></script>
+<script>
+// ================= Speicher (sicher, falls localStorage blockiert ist) =================
+const speicher={lies(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},
+  schreib(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const $=id=>document.getElementById(id);
+
+// ================= Hell/Dunkel =================
+const root=document.documentElement;
+let thema=speicher.lies('lh-thema',null);
+if(thema)root.dataset.theme=thema;
+$('thema').onclick=()=>{const dunkel=root.dataset.theme?root.dataset.theme==='dark':matchMedia('(prefers-color-scheme: dark)').matches;
+  thema=dunkel?'light':'dark';root.dataset.theme=thema;speicher.schreib('lh-thema',thema)};
+
+// ================= Fortschritt =================
+let gelesen=speicher.lies('lh-gelesen',{});
+let zuletzt=speicher.lies('lh-zuletzt',null);
+const schluessel=(id,i)=>id+'-'+i;
+const anzahlGelesen=id=>LEKTIONEN[id].filter((_,i)=>gelesen[schluessel(id,i)]).length;
+const gesamtLektionen=KURSE.reduce((s,k)=>s+LEKTIONEN[k.id].length,0);
+function erstUngelesen(id){const i=LEKTIONEN[id].findIndex((_,i)=>!gelesen[schluessel(id,i)]);return i<0?0:i}
+function fortBalken(k){const n=anzahlGelesen(k.id),t=LEKTIONEN[k.id].length;return `<div class="fort"><div class="t"><div style="width:${n/t*100}%;background:${k.farbe}"></div></div>${n}/${t} gelesen</div>`}
+function naechsteLektion(){ // nächste ungelesene Lektion in Kursreihenfolge
+  for(const k of KURSE){const i=LEKTIONEN[k.id].findIndex((_,i)=>!gelesen[schluessel(k.id,i)]);if(i>=0)return{k,i}}return null}
+
+// ================= Routing =================
+function route(){
+  const teile=location.hash.slice(1).split('/');
+  let ziel='v-uebersicht';
+  if(teile[0]==='quiz')ziel='v-quiz';
+  else if(teile[0]==='lernen'&&teile[1]&&LEKTIONEN[teile[1]])ziel='v-lektion';
+  if(ziel==='v-lektion'){const max=LEKTIONEN[teile[1]].length-1;lektion(teile[1],Math.max(0,Math.min(parseInt(teile[2])||0,max)))}
+  if(ziel==='v-uebersicht')uebersicht();
+  document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id===ziel));
+  $('l-lernen').classList.toggle('on',ziel!=='v-quiz');
+  $('l-quiz').classList.toggle('on',ziel==='v-quiz');
+  $('l-lernen').setAttribute('aria-current',ziel!=='v-quiz'?'page':'false');
+  $('l-quiz').setAttribute('aria-current',ziel==='v-quiz'?'page':'false');
+  document.title=ziel==='v-quiz'?'Quiz · Claude Lernhub':ziel==='v-lektion'?LEKTIONEN[teile[1]][Math.max(0,Math.min(parseInt(teile[2])||0,LEKTIONEN[teile[1]].length-1))].titel+' · Claude Lernhub':'Claude Lernhub';
+  window.scrollTo(0,0);
+}
+addEventListener('hashchange',route);
+
+// ================= Übersicht =================
+function uebersicht(){
+  const g=Object.keys(gelesen).filter(k=>gelesen[k]).length,nx=naechsteLektion();
+  let knopf;
+  if(zuletzt&&LEKTIONEN[zuletzt.id]&&LEKTIONEN[zuletzt.id][zuletzt.i]&&g>0&&nx){const z=nx;knopf=`<a class="btn akzent" href="#lernen/${z.k.id}/${z.i}">Weiterlernen: ${LEKTIONEN[z.k.id][z.i].titel} →</a>`}
+  else if(!nx)knopf=`<a class="btn akzent" href="#quiz">Alles gelesen 🎉 Zum Quiz →</a>`;
+  else knopf=`<a class="btn akzent" href="#lernen/cc101/0">Mit Lektion 1 starten →</a>`;
+  $('gesamt').innerHTML=`<div class="meta" style="margin-bottom:6px">Dein Fortschritt</div><div class="zahl">${g} <small>von ${gesamtLektionen} Lektionen</small></div>
+    <div class="t">${KURSE.map(k=>`<div style="width:${anzahlGelesen(k.id)/gesamtLektionen*100}%;background:${k.farbe}"></div>`).join('')}</div>${knopf}
+    ${g?'<button class="reset" onclick="zuruecksetzen()">Fortschritt zurücksetzen</button>':''}`;
+  $('cards').innerHTML=KURSE.map((k,n)=>{const gk=anzahlGelesen(k.id),t=LEKTIONEN[k.id].length,min=LEKTIONEN[k.id].reduce((s,l)=>s+l.min,0);
+    return `<div class="card"><div class="bar" style="background:${k.farbe}"></div><div class="meta" style="margin:0">Kurs ${n+1} · ${k.level}</div><h3>${k.titel}</h3><div class="meta">${t} Lektionen · ca. ${min} Min. Lesezeit</div><p>${k.kurz}</p>${fortBalken(k)}<div><a class="btn" href="#lernen/${k.id}/${erstUngelesen(k.id)}">${gk===0?'Kurs starten':gk===t?'Nochmal ansehen':'Weiterlernen'} →</a></div></div>`}).join('');
+}
+function zuruecksetzen(){if(!confirm('Gelesen-Markierungen aller Lektionen zurücksetzen?'))return;gelesen={};zuletzt=null;speicher.schreib('lh-gelesen',gelesen);speicher.schreib('lh-zuletzt',null);uebersicht()}
+$('cheat').innerHTML=BEFEHLE.map(b=>`<div><code>${b.befehl}</code><p>${b.text}</p></div>`).join('');
+$('glossar').innerHTML=GLOSSAR.map(([w,e])=>`<details><summary>${w}</summary><p>${e}</p></details>`).join('');
+
+// ================= Suche =================
+const nurText=h=>{const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/\s+/g,' ')};
+const suchIndex=[];KURSE.forEach(k=>LEKTIONEN[k.id].forEach((l,i)=>suchIndex.push({k,i,l,text:nurText(l.inhalt+' '+l.merke.join(' '))})));
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function ausschnitt(text,q){const p=text.toLowerCase().indexOf(q);if(p<0)return'';const a=Math.max(0,p-50),s=text.slice(a,p+q.length+70);
+  const r=esc(s),qi=r.toLowerCase().indexOf(esc(q).toLowerCase());return (a?'… ':'')+(qi<0?r:r.slice(0,qi)+'<mark>'+r.slice(qi,qi+esc(q).length)+'</mark>'+r.slice(qi+esc(q).length))+' …'}
+$('such').addEventListener('input',e=>{const q=e.target.value.trim().toLowerCase(),t=$('treffer');
+  if(q.length<2){t.innerHTML='';return}
+  const r=suchIndex.map(x=>{const imTitel=x.l.titel.toLowerCase().includes(q),imKurz=x.l.kurz.toLowerCase().includes(q),imText=x.text.toLowerCase().includes(q);
+    return{...x,punkte:imTitel?3:imKurz?2:imText?1:0}}).filter(x=>x.punkte).sort((a,b)=>b.punkte-a.punkte).slice(0,6);
+  t.innerHTML=r.length?r.map(x=>`<a class="treffer" href="#lernen/${x.k.id}/${x.i}"><b>${x.l.titel}</b><br><small>${x.k.titel} · Lektion ${x.i+1}</small><br><small>${x.punkte===1?ausschnitt(x.text,q):esc(x.l.kurz)}</small></a>`).join(''):'<p class="sub" style="margin:8px 4px">Keine Lektion gefunden.</p>'});
+
+// ================= Lektion =================
+let aktuell=null;
+function lektion(id,i){
+  aktuell={id,i};zuletzt={id,i};speicher.schreib('lh-zuletzt',zuletzt);
+  const k=KURSE.find(x=>x.id===id),L=LEKTIONEN[id],l=L[i],letzte=i===L.length-1,schmal=matchMedia('(max-width:900px)').matches;
+  $('v-lektion').innerHTML=`
+  <nav class="krumen" aria-label="Brotkrumen"><a href="#lernen">Lernbereich</a> › ${k.titel} › Lektion ${i+1}</nav>
+  <div class="lesen">
+    <details class="liste" ${schmal?'':'open'} id="liste"><summary><div><h4>${k.titel}</h4><div class="meta" style="margin:0">Lektion ${i+1} von ${L.length}</div></div></summary>
+      ${fortBalken(k)}
+      ${L.map((x,n)=>`<a href="#lernen/${id}/${n}" class="${n===i?'on':''} ${gelesen[schluessel(id,n)]?'ok':''}" ${n===i?'aria-current="page"':''}><i>${gelesen[schluessel(id,n)]?'✓':n+1}</i><span>${x.titel}</span></a>`).join('')}
+      <div class="andere">Andere Kurse${KURSE.filter(x=>x.id!==id).map(x=>`<a href="#lernen/${x.id}/${erstUngelesen(x.id)}">${x.titel} →</a>`).join('')}</div>
+    </details>
+    <article><div class="lesebreite">
+      <div class="kopf"><span style="color:${k.farbe};font-weight:700">${k.titel}</span><span>Lektion ${i+1} von ${L.length}</span><span>⏱ ${l.min} Min.</span>${gelesen[schluessel(id,i)]?'<span style="color:var(--ok)">✓ gelesen</span>':''}</div>
+      <h1>${l.titel}</h1>
+      <p class="intro">${l.kurz}</p>
+      ${l.inhalt}
+      <div class="merke"><h5>📌 Das Wichtigste</h5><ul>${l.merke.map(m=>`<li>${m}</li>`).join('')}</ul></div>
+      <div class="probier"><h5>🛠 Probier's aus</h5><p>${l.probier}</p></div>
+      <div class="unten" id="unten">
+        ${i>0?`<a class="btn ghost" href="#lernen/${id}/${i-1}">← Zurück</a>`:`<a class="btn ghost" href="#lernen">← Übersicht</a>`}
+        <button class="btn" onclick="fertig('${id}',${i})">${letzte?'✓ Gelesen, Kurs abschließen':'✓ Gelesen, weiter →'}</button>
+      </div>
+      ${!letzte?`<p class="meta" style="text-align:right;margin:10px 0 0">Als Nächstes: ${L[i+1].titel}</p>`:''}
+      <p class="hinweis-tasten">Tipp: Mit den Pfeiltasten <kbd>←</kbd> <kbd>→</kbd> blätterst du durch die Lektionen.</p>
+    </div></article>
+  </div>`;
+  // Tabellen scrollbar machen, Kopier-Buttons an Codeblöcke
+  document.querySelectorAll('article .tbl').forEach(t=>{const w=document.createElement('div');w.className='tbl-wrap';t.parentNode.insertBefore(w,t);w.appendChild(t)});
+  document.querySelectorAll('article pre').forEach(p=>{const b=document.createElement('button');b.className='kopier';b.type='button';b.textContent='Kopieren';
+    b.onclick=()=>kopieren(p.querySelector('code').innerText,()=>{b.textContent='Kopiert ✓';setTimeout(()=>b.textContent='Kopieren',1500)});p.appendChild(b)});
+}
+function kopieren(text,ok){const fb=()=>{const a=document.createElement('textarea');a.value=text;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()};
+  if(navigator.clipboard&&window.isSecureContext)navigator.clipboard.writeText(text).then(ok,fb);else fb()}
+function fertig(id,i){gelesen[schluessel(id,i)]=true;speicher.schreib('lh-gelesen',gelesen);
+  if(i<LEKTIONEN[id].length-1){location.hash=`lernen/${id}/${i+1}`;return}
+  const k=KURSE.find(x=>x.id===id),n=KURSE.findIndex(x=>x.id===id),nk=KURSE[n+1];
+  lektion(id,i); // Liste & Status aktualisieren
+  $('unten').innerHTML=`<div class="fertig-box"><p style="font-size:34px;margin:0">🎉</p><h3 style="margin:6px 0">„${k.titel}“ abgeschlossen!</h3><p style="color:var(--muted);margin:0 0 16px">Teste jetzt, was hängen geblieben ist${nk?', oder mach direkt mit dem nächsten Kurs weiter':''}.</p>
+    <div class="knopfreihe" style="justify-content:center"><a class="btn akzent" href="#quiz" onclick="quizStarten('${id}')">Quiz zu diesem Kurs</a>${nk?`<a class="btn ghost" href="#lernen/${nk.id}/${erstUngelesen(nk.id)}">Weiter mit ${nk.titel} →</a>`:`<a class="btn ghost" href="#lernen">Zur Übersicht</a>`}</div></div>`;
+  $('unten').scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ================= Quiz =================
+let fragen=[],qi=0,ergebnisse=[],auswahl='alle',beantwortet=false,naechsterStart=null;
+let bestwerte=speicher.lies('lh-bestwerte',{});
+function quizStarten(w){naechsterStart=w} // wird nach dem Wechsel in den Quizbereich ausgeführt
+function startseite(){beantwortet=true;
+  const bw=w=>bestwerte[w]?`<br><small>Bestwert: ${bestwerte[w].r}/${bestwerte[w].n}</small>`:'';
+  $('q').innerHTML=`<h3 style="margin-top:0">Welches Quiz möchtest du machen?</h3><div class="wahl">
+    <button onclick="start('alle')"><span><b>Alle Kurse</b><br><small>Gemischte Fragen aus allen drei Kursen</small></span><span class="rechts"><small>${QUIZ.length} Fragen</small>${bw('alle')}</span></button>
+    ${KURSE.map(k=>`<button onclick="start('${k.id}')"><span><b>${k.titel}</b><br><small>${k.level}</small></span><span class="rechts"><small>${QUIZ.filter(f=>f.kurs===k.id).length} Fragen</small>${bw(k.id)}</span></button>`).join('')}</div>
+    <p class="meta" style="margin:12px 0 0">Tipp: Antworte mit den Tasten <kbd>1</kbd>–<kbd>4</kbd>, weiter geht's mit <kbd>Enter</kbd>.</p>`}
+function vorbereiten(f){ // Antworten mischen, richtige Antwort mitführen
+  const a=mischen(f.antworten.map((t,n)=>({t,ok:n===f.richtig})));return{...f,opts:a}}
+function start(w,liste){auswahl=w;fragen=mischen(liste||(w==='alle'?QUIZ:QUIZ.filter(f=>f.kurs===w))).map(vorbereiten);qi=0;ergebnisse=[];frage()}
+function frage(){beantwortet=false;const f=fragen[qi];
+  $('q').innerHTML=`<div class="prog"><div style="width:${qi/fragen.length*100}%"></div></div><div class="qtag"><span>Frage ${qi+1} von ${fragen.length}</span><span>${kursName(f.kurs)}</span></div><h3>${f.frage}</h3>${f.opts.map((o,n)=>`<button class="opt" onclick="antwort(${n})"><b>${n+1}</b><span>${esc(o.t)}</span></button>`).join('')}<div id="after" aria-live="polite"></div>`}
+function antwort(n){if(beantwortet)return;beantwortet=true;const f=fragen[qi],ok=f.opts[n].ok;
+  document.querySelectorAll('.opt').forEach((o,k)=>{o.disabled=true;if(f.opts[k].ok)o.classList.add('ok');else if(k===n)o.classList.add('bad')});
+  ergebnisse.push({f,ok});
+  const lk=LEKTIONEN[f.kurs][f.lektion];
+  $('after').innerHTML=`<div class="expl"><b>${ok?'✅ Richtig!':'❌ Leider falsch.'}</b> ${f.erklaerung}${!ok&&lk?`<br><a href="#lernen/${f.kurs}/${f.lektion}">📖 Nachlesen: ${lk.titel} →</a>`:''}</div><button class="btn" id="weiterBtn" onclick="weiter()">${qi+1<fragen.length?'Nächste Frage →':'Ergebnis anzeigen'}</button>`;
+  $('weiterBtn').focus({preventScroll:true})}
+function weiter(){qi++;if(qi<fragen.length)return frage();
+  beantwortet=true;
+  const r=ergebnisse.filter(e=>e.ok).length,n=fragen.length,q=r/n,falsch=ergebnisse.filter(e=>!e.ok).map(e=>QUIZ.find(x=>x.frage===e.f.frage));
+  let neuerBest=false;
+  if(auswahl!=='wiederholung'&&(!bestwerte[auswahl]||q>bestwerte[auswahl].r/bestwerte[auswahl].n)){bestwerte[auswahl]={r,n};neuerBest=true;speicher.schreib('lh-bestwerte',bestwerte)}
+  const proKurs=KURSE.map(k=>{const a=ergebnisse.filter(e=>e.f.kurs===k.id);return a.length?`<div class="zeile"><a href="#lernen/${k.id}/0">${k.titel}</a><b>${a.filter(e=>e.ok).length}/${a.length}</b></div>`:''}).join('');
+  const nachlesen=[...new Map(ergebnisse.filter(e=>!e.ok).map(e=>[e.f.kurs+'/'+e.f.lektion,e.f])).values()];
+  window._falsch=falsch;
+  $('q').innerHTML=`<div class="prog"><div style="width:100%"></div></div><p class="qtag" style="display:block">Dein Ergebnis${neuerBest&&auswahl!=='wiederholung'?' · 🏆 Neuer Bestwert':''}</p><p class="score">${r}/${n}</p>
+    <p>${q===1?'Perfekt! Alles richtig. 🎉':q>=.8?'Stark! Du kennst dich gut aus.':q>=.5?'Solide Basis. Die Lektionen unten helfen dir bei den Lücken.':'Guter Anfang. Im Lernbereich findest du alles zum Nachlesen.'}</p>
+    ${proKurs}
+    ${nachlesen.length?`<h4 style="margin:24px 0 6px">📖 Zum Nachlesen</h4>${nachlesen.map(f=>`<div class="zeile"><a href="#lernen/${f.kurs}/${f.lektion}">${LEKTIONEN[f.kurs][f.lektion].titel}</a><small style="color:var(--muted)">${kursName(f.kurs)}</small></div>`).join('')}`:''}
+    <div class="knopfreihe">${falsch.length?`<button class="btn akzent" onclick="start('wiederholung',window._falsch)">${falsch.length} falsche ${falsch.length===1?'Frage':'Fragen'} wiederholen</button>`:''}<button class="btn" onclick="start(auswahl==='wiederholung'?'alle':auswahl)">Neuer Durchgang</button><button class="btn ghost" onclick="startseite()">Anderes Quiz</button></div>`;
+  $('q').scrollIntoView({behavior:'smooth',block:'start'})}
+
+// Wechsel in den Quizbereich mit Vorauswahl
+addEventListener('hashchange',()=>{if(location.hash==='#quiz'&&naechsterStart){const w=naechsterStart;naechsterStart=null;start(w)}});
+
+// ================= Tastatur =================
+document.addEventListener('keydown',e=>{
+  if((e.target.closest&&e.target.closest('input,textarea,select,summary'))||e.metaKey||e.ctrlKey||e.altKey)return;
+  if($('v-quiz').classList.contains('on')){
+    if(!beantwortet&&/^[1-4]$/.test(e.key)&&fragen[qi]&&+e.key<=fragen[qi].opts.length){antwort(+e.key-1);e.preventDefault()}
+    else if(e.key==='Enter'&&beantwortet&&$('weiterBtn')&&document.activeElement!==$('weiterBtn')){$('weiterBtn').click();e.preventDefault()}
+  } else if($('v-lektion').classList.contains('on')&&aktuell){
+    const L=LEKTIONEN[aktuell.id];
+    if(e.key==='ArrowRight'&&aktuell.i<L.length-1)location.hash=`lernen/${aktuell.id}/${aktuell.i+1}`;
+    if(e.key==='ArrowLeft'&&aktuell.i>0)location.hash=`lernen/${aktuell.id}/${aktuell.i-1}`;
+  }
+});
+
+startseite();
+route();
+</script>
+</body>
+</html>
